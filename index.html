@@ -1,0 +1,1103 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --accent-main: #7C5CFF;
+      --accent-from: #6B4EFF;
+      --accent-via: #7552FF;
+      --accent-to: #8B64FF;
+      --accent-text: #A58EFF;
+      --accent-soft-bg: rgba(124, 92, 255, 0.14);
+      --accent-soft-border: rgba(124, 92, 255, 0.36);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Акцентный градиент шапки */
+    .accent-header-bg {
+      background: linear-gradient(135deg, var(--accent-from) 0%, var(--accent-via) 50%, var(--accent-to) 100%);
+      transition: background 0.4s ease;
+    }
+
+    /* Фоновый геометрический паттерн шапки */
+    .diary-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    .accent-bg {
+      background-color: var(--accent-main);
+      transition: background-color 0.3s ease;
+    }
+
+    .accent-time-start {
+      color: var(--accent-main);
+      transition: color 0.3s ease;
+    }
+    .dark .accent-time-start {
+      color: var(--accent-text);
+    }
+
+    .accent-time-end {
+      color: var(--accent-main);
+      opacity: 0.72;
+      transition: color 0.3s ease;
+    }
+    .dark .accent-time-end {
+      color: var(--accent-text);
+      opacity: 0.72;
+    }
+
+    .lesson-active-card {
+      background-color: var(--accent-soft-bg);
+      box-shadow: inset 0 0 0 1.5px var(--accent-soft-border);
+    }
+
+    /* Скользящий индикатор выбранного дня недели */
+    #day-pill-indicator {
+      width: calc((100% - 12px) / 5);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+      will-change: transform;
+    }
+
+    /* Каскадная анимация появления карточек уроков */
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .lesson-animate-in {
+      opacity: 0;
+      animation: cardSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Плавная анимация заголовка дня недели */
+    @keyframes subtitleFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .subtitle-animate {
+      animation: subtitleFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Плавное открытие и закрытие модального окна настроек */
+    #settings-modal {
+      opacity: 0;
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #settings-modal.modal-open {
+      opacity: 1;
+    }
+
+    #settings-modal-card {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease, background-color 0.3s ease;
+    }
+    #settings-modal.modal-open #settings-modal-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Плавное заполнение прогресс-бара */
+    .lesson-progress-bar {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    /* Пульсирующее свечение живого индикатора */
+    @keyframes liveGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(110, 231, 183, 0);
+      }
+    }
+    .status-dot-live {
+      animation: liveGlow 2s infinite;
+    }
+  </style>
+</head>
+<body class="w-full min-h-screen bg-[#EEF1F7] dark:bg-[#0D0F16] text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- ПОЛНОЭКРАННЫЙ ВИДЖЕТ РАСПИСАНИЯ -->
+  <main id="schedule-widget" class="relative w-full min-h-screen bg-[#EEF1F7] dark:bg-[#0D0F16] flex flex-col transition-colors duration-300">
+
+    <!-- Полноширинная шапка с центрированным контентом -->
+    <header class="accent-header-bg text-white w-full shadow-lg">
+      <div class="diary-pattern w-full">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-5">
+          <div class="flex items-center justify-between gap-3">
+            <!-- Заголовок и выбранный день недели -->
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight truncate">Расписание</h1>
+                <p id="selected-day-subtitle" class="text-sm text-white/90 font-medium mt-0.5 truncate">Понедельник</p>
+              </div>
+            </div>
+
+            <!-- Правый блок: живые часы + кнопка настроек -->
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="px-3.5 py-2 rounded-2xl bg-black/20 backdrop-blur-md border border-white/15 text-right">
+                <div class="text-[10px] uppercase tracking-wider text-white/75 font-semibold leading-none mb-1">Сейчас</div>
+                <div id="live-clock" class="text-sm sm:text-base font-bold tabular-nums tracking-tight leading-none">--:--:--</div>
+              </div>
+
+              <button
+                id="open-settings-btn"
+                type="button"
+                onclick="toggleSettingsModal(true)"
+                aria-label="Настройки виджета"
+                title="Настройки"
+                class="w-11 h-11 rounded-2xl bg-black/20 hover:bg-black/30 active:scale-95 backdrop-blur-md border border-white/15 flex items-center justify-center transition-all"
+              >
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Умный статус-бар реального времени -->
+          <div id="status-banner" class="mt-4 px-4 py-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-300 shrink-0"></span>
+              <span id="status-label" class="text-xs sm:text-sm font-medium text-white truncate">Загрузка расписания...</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="today-jump-btn"
+                type="button"
+                onclick="jumpToToday()"
+                class="opacity-0 scale-95 pointer-events-none px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 active:scale-90 text-xs font-semibold text-white transition-all duration-200"
+              >
+                Сегодня
+              </button>
+              <span id="status-countdown" class="text-xs sm:text-sm font-bold tabular-nums px-2.5 py-1 rounded-xl bg-black/20 text-white transition-all duration-200">--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Переключатель дней недели (Пн – Пт) со скользящей подсветкой -->
+    <nav aria-label="Дни недели" class="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-4">
+      <div class="relative p-1.5 rounded-2xl bg-white/85 dark:bg-[#161924] border border-slate-200/80 dark:border-white/[0.06] shadow-sm transition-colors duration-300">
+        <!-- Скользящая акцентная плашка -->
+        <div
+          id="day-pill-indicator"
+          aria-hidden="true"
+          class="accent-bg absolute top-1.5 bottom-1.5 left-1.5 rounded-xl shadow-sm pointer-events-none"
+        ></div>
+        <div id="day-switcher" class="relative z-10 grid grid-cols-5">
+          <!-- Кнопки дней недели рендерятся скриптом -->
+        </div>
+      </div>
+    </nav>
+
+    <!-- Список карточек уроков -->
+    <section id="lessons-list" class="w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 space-y-2.5 flex-1">
+      <!-- Карточки уроков рендерятся скриптом -->
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
+    <div
+      id="settings-modal"
+      onclick="if (event.target === this) toggleSettingsModal(false)"
+      class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+    >
+      <div id="settings-modal-card" class="w-full max-w-[400px] bg-white dark:bg-[#1E2230] rounded-[24px] p-5 shadow-2xl border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-100">
+        <!-- Заголовок настроек -->
+        <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-white/[0.08]">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 accent-time-start" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            <h3 class="text-[15px] font-bold">Настройки виджета</h3>
+          </div>
+          <button
+            type="button"
+            onclick="toggleSettingsModal(false)"
+            aria-label="Закрыть настройки"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/[0.07] hover:bg-slate-200 dark:hover:bg-white/[0.14] flex items-center justify-center text-slate-500 dark:text-slate-300 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Выбор темы оформления -->
+        <div class="mt-4">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Тема оформления</p>
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-[#131620]">
+            <button
+              id="theme-btn-dark"
+              type="button"
+              onclick="applyTheme('dark')"
+              class="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+              </svg>
+              <span>Тёмная</span>
+            </button>
+            <button
+              id="theme-btn-light"
+              type="button"
+              onclick="applyTheme('light')"
+              class="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+              <span>Светлая</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Выбор акцентного цвета -->
+        <div class="mt-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Акцентный цвет</p>
+            <span id="accent-name-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Фиолетовый</span>
+          </div>
+          <div id="accent-swatches" class="grid grid-cols-6 gap-2">
+            <!-- Палитра рендерится скриптом -->
+          </div>
+        </div>
+
+        <!-- Кнопка Готово -->
+        <button
+          type="button"
+          onclick="toggleSettingsModal(false)"
+          class="accent-bg mt-5 w-full py-2.5 rounded-2xl text-white text-xs font-bold tracking-wide hover:opacity-95 active:scale-[0.99] transition-all shadow-md"
+        >
+          Готово
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_THEME_KEY = 'schedule_widget_theme_v2';
+      const STORAGE_ACCENT_KEY = 'schedule_widget_accent_v2';
+
+      // Палитра из 6 акцентных цветов
+      const ACCENT_PRESETS = {
+        violet: {
+          name: 'Фиолетовый',
+          main: '#7C5CFF',
+          from: '#6B4EFF',
+          via: '#7552FF',
+          to: '#8B64FF',
+          text: '#A58EFF',
+          softBg: 'rgba(124, 92, 255, 0.14)',
+          softBorder: 'rgba(124, 92, 255, 0.36)',
+        },
+        blue: {
+          name: 'Синий',
+          main: '#3B82F6',
+          from: '#2563EB',
+          via: '#3B82F6',
+          to: '#60A5FA',
+          text: '#7BB2FF',
+          softBg: 'rgba(59, 130, 246, 0.14)',
+          softBorder: 'rgba(59, 130, 246, 0.36)',
+        },
+        emerald: {
+          name: 'Изумрудный',
+          main: '#10B981',
+          from: '#059669',
+          via: '#10B981',
+          to: '#34D399',
+          text: '#5EEAD4',
+          softBg: 'rgba(16, 185, 129, 0.14)',
+          softBorder: 'rgba(16, 185, 129, 0.36)',
+        },
+        rose: {
+          name: 'Розовый',
+          main: '#F43F5E',
+          from: '#E11D48',
+          via: '#F43F5E',
+          to: '#FB7185',
+          text: '#FDA4AF',
+          softBg: 'rgba(244, 63, 94, 0.14)',
+          softBorder: 'rgba(244, 63, 94, 0.36)',
+        },
+        orange: {
+          name: 'Оранжевый',
+          main: '#F97316',
+          from: '#EA580C',
+          via: '#F97316',
+          to: '#FB923C',
+          text: '#FDBA74',
+          softBg: 'rgba(249, 115, 22, 0.14)',
+          softBorder: 'rgba(249, 115, 22, 0.36)',
+        },
+        cyan: {
+          name: 'Бирюзовый',
+          main: '#06B6D4',
+          from: '#0891B2',
+          via: '#06B6D4',
+          to: '#22D3EE',
+          text: '#67E8F9',
+          softBg: 'rgba(6, 182, 212, 0.14)',
+          softBorder: 'rgba(6, 182, 212, 0.36)',
+        },
+      };
+
+      // Порядок учебных дней недели (Пн – Пт)
+      const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri'];
+
+      // Полное расписание на всю неделю (Пн – Пт) со всех 5 скриншотов
+      const SCHEDULE_DATA = {
+        mon: {
+          shortLabel: 'Пн',
+          label: 'Понедельник',
+          jsDay: 1,
+          lessons: [
+            {
+              start: '13:05',
+              end: '13:40',
+              title: 'История',
+              room: 'каб. 20, кабинет истории и обществознания',
+              ignoreTiming: false,
+            },
+            {
+              start: '13:55',
+              end: '14:25',
+              title: 'Разговоры о важном 6-9 класс',
+              room: 'каб. 42, кабинет биологии, "Точка роста"',
+              ignoreTiming: false,
+            },
+            {
+              start: '14:25',
+              end: '15:00',
+              title: 'Математика',
+              room: 'каб. 23, кабинет математики',
+              ignoreTiming: false,
+            },
+            {
+              start: '15:15',
+              end: '15:50',
+              title: 'Иностранный (английский) язык',
+              room: 'каб. 27, кабинет иностранного языка',
+              ignoreTiming: false,
+            },
+            {
+              start: '16:05',
+              end: '16:40',
+              title: 'Русский язык',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+            {
+              start: '16:55',
+              end: '17:30',
+              title: 'Литература',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+          ],
+        },
+        tue: {
+          shortLabel: 'Вт',
+          label: 'Вторник',
+          jsDay: 2,
+          lessons: [
+            {
+              start: '13:05',
+              end: '13:45',
+              title: 'Иностранный (английский) язык',
+              room: 'каб. 27, кабинет иностранного языка',
+              ignoreTiming: false,
+            },
+            {
+              start: '14:00',
+              end: '14:40',
+              title: 'Информатика',
+              room: 'каб. 25, кабинет информатики',
+              ignoreTiming: false,
+            },
+            {
+              start: '14:55',
+              end: '15:35',
+              title: 'Математика',
+              room: 'каб. 23, кабинет математики',
+              ignoreTiming: false,
+            },
+            {
+              start: '15:50',
+              end: '16:30',
+              title: 'Биология',
+              room: 'каб. 42, кабинет биологии, "Точка роста"',
+              ignoreTiming: false,
+            },
+            {
+              start: '16:40',
+              end: '17:20',
+              title: 'Русский язык',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+            {
+              start: '17:30',
+              end: '18:10',
+              title: 'Литература',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+          ],
+        },
+        wed: {
+          shortLabel: 'Ср',
+          label: 'Среда',
+          jsDay: 3,
+          lessons: [
+            {
+              start: '14:00',
+              end: '14:40',
+              title: 'История',
+              room: 'каб. 20, кабинет истории и обществознания',
+              ignoreTiming: false,
+            },
+            {
+              start: '14:55',
+              end: '15:35',
+              title: 'Математика',
+              room: 'каб. 23, кабинет математики',
+              ignoreTiming: false,
+            },
+            {
+              start: '15:50',
+              end: '16:30',
+              title: 'Труд (технология)',
+              room: 'каб. 2, кабинет Труда(технологии)',
+              ignoreTiming: false,
+            },
+            {
+              start: '16:40',
+              end: '17:20',
+              title: 'Труд (технология)',
+              room: 'каб. 2, кабинет Труда(технологии)',
+              ignoreTiming: false,
+            },
+            {
+              start: '17:30',
+              end: '18:10',
+              title: 'Музыка',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+          ],
+        },
+        thu: {
+          shortLabel: 'Чт',
+          label: 'Четверг',
+          jsDay: 4,
+          lessons: [
+            {
+              start: '14:00',
+              end: '14:40',
+              title: 'Математика',
+              room: 'каб. 23, кабинет математики',
+              ignoreTiming: false,
+            },
+            {
+              start: '14:55',
+              end: '15:35',
+              title: 'Физическая культура',
+              room: 'каб. 12А, баскетбольно-волейбольная площадка',
+              ignoreTiming: false,
+            },
+            {
+              start: '15:50',
+              end: '16:30',
+              title: 'Русский язык',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+            {
+              start: '16:40',
+              end: '17:20',
+              title: 'Русский язык',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+            {
+              start: '17:30',
+              end: '18:10',
+              title: 'Изобразительное искусство',
+              room: 'каб. 1, кабинет ИЗО',
+              ignoreTiming: false,
+            },
+            {
+              start: '18:15',
+              end: '18:55',
+              title: 'Иностранный (английский) язык',
+              room: 'каб. 27, кабинет иностранного языка',
+              ignoreTiming: false,
+            },
+          ],
+        },
+        fri: {
+          shortLabel: 'Пт',
+          label: 'Пятница',
+          jsDay: 5,
+          lessons: [
+            {
+              start: '13:05',
+              end: '13:45',
+              title: 'Математика',
+              room: 'каб. 23, кабинет математики',
+              ignoreTiming: false,
+            },
+            {
+              start: '13:05',
+              end: '13:35',
+              title: 'Россия - мои горизонты',
+              room: 'каб. 42, кабинет биологии, "Точка роста"',
+              ignoreTiming: true,
+            },
+            {
+              start: '14:55',
+              end: '15:35',
+              title: 'Литература',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+            {
+              start: '15:50',
+              end: '16:30',
+              title: 'История',
+              room: 'каб. 20, кабинет истории и обществознания',
+              ignoreTiming: false,
+            },
+            {
+              start: '16:40',
+              end: '17:20',
+              title: 'География',
+              room: 'каб. 37, кабинет географии',
+              ignoreTiming: false,
+            },
+            {
+              start: '17:30',
+              end: '18:10',
+              title: 'Русский язык',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+            {
+              start: '18:15',
+              end: '18:55',
+              title: 'Русский язык',
+              room: 'каб. 21, кабинет русского языка и литературы',
+              ignoreTiming: false,
+            },
+          ],
+        },
+      };
+
+      // Определение ключа текущего учебного дня по системному времени (сб/вс -> Понедельник)
+      function getTodayDayKey() {
+        const jsDay = new Date().getDay();
+        const found = DAY_ORDER.find((key) => SCHEDULE_DATA[key].jsDay === jsDay);
+        return found || 'mon';
+      }
+
+      let currentTheme = 'dark';
+      let currentAccentKey = 'violet';
+      let lastKnownTodayKey = getTodayDayKey();
+      let currentDayKey = lastKnownTodayKey;
+      let modalCloseTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Генерация кнопок переключателя дней недели (Пн – Пт)
+      function renderDaySwitcher() {
+        const container = document.getElementById('day-switcher');
+        if (!container) return;
+
+        container.innerHTML = DAY_ORDER.map((dayKey) => {
+          const day = SCHEDULE_DATA[dayKey];
+          return `
+            <button
+              type="button"
+              data-day-key="${dayKey}"
+              onclick="selectDay('${dayKey}')"
+              class="day-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5"
+            >
+              <span>${day.shortLabel}</span>
+              <span class="today-dot hidden w-1.5 h-1.5 rounded-full bg-current opacity-85"></span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Обновление активного состояния кнопок и позиции скользящей плашки
+      function syncDaySwitcherUI() {
+        const todayKey = getTodayDayKey();
+        const selectedIndex = Math.max(0, DAY_ORDER.indexOf(currentDayKey));
+        const pillEl = document.getElementById('day-pill-indicator');
+
+        if (pillEl) {
+          pillEl.style.transform = `translateX(${selectedIndex * 100}%)`;
+        }
+
+        document.querySelectorAll('.day-tab-btn').forEach((btn) => {
+          const key = btn.getAttribute('data-day-key');
+          const dot = btn.querySelector('.today-dot');
+          const isSelected = key === currentDayKey;
+          const isToday = key === todayKey;
+
+          if (isSelected) {
+            btn.className = 'day-tab-btn text-white py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold active:scale-95 transition-colors duration-200 flex items-center justify-center gap-1.5';
+          } else {
+            btn.className = 'day-tab-btn text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold active:scale-95 transition-colors duration-200 flex items-center justify-center gap-1.5';
+          }
+
+          if (dot) {
+            if (isToday) {
+              dot.classList.remove('hidden');
+            } else {
+              dot.classList.add('hidden');
+            }
+          }
+        });
+      }
+
+      // Отрисовка списка уроков для выбранного дня с каскадной анимацией
+      function renderLessons(dayKey) {
+        const listEl = document.getElementById('lessons-list');
+        const subtitleEl = document.getElementById('selected-day-subtitle');
+        const dayData = SCHEDULE_DATA[dayKey] || SCHEDULE_DATA.mon;
+
+        if (subtitleEl) {
+          subtitleEl.textContent = dayData.label;
+          subtitleEl.classList.remove('subtitle-animate');
+          void subtitleEl.offsetWidth;
+          subtitleEl.classList.add('subtitle-animate');
+        }
+        document.title = `Расписание — ${dayData.label}`;
+
+        if (!listEl) return;
+
+        listEl.innerHTML = dayData.lessons
+          .map(
+            (lesson, index) => `
+            <div
+              data-lesson-id="${index}"
+              data-start="${lesson.start}"
+              data-end="${lesson.end}"
+              data-title="${escapeHtml(lesson.title)}"
+              ${lesson.ignoreTiming ? 'data-ignore-timing="true"' : ''}
+              style="animation-delay: ${index * 35}ms"
+              class="lesson-row lesson-animate-in bg-white dark:bg-[#161924] border border-slate-200/80 dark:border-white/[0.06] px-4 py-3.5 rounded-2xl shadow-sm transition-colors duration-300"
+            >
+              <div class="flex items-center justify-between gap-3.5">
+                <div class="flex flex-col items-center w-[54px] shrink-0 tabular-nums border-r border-slate-200/70 dark:border-white/[0.08] pr-3 transition-colors duration-300">
+                  <span class="accent-time-start text-sm font-bold leading-tight">${lesson.start}</span>
+                  <span class="accent-time-end text-xs font-medium leading-tight mt-1">${lesson.end}</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-[15px] sm:text-base font-semibold text-slate-900 dark:text-slate-100 truncate transition-colors duration-300">${escapeHtml(lesson.title)}</h2>
+                    <span class="lesson-badge hidden shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all duration-200"></span>
+                  </div>
+                  <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 truncate mt-1 transition-colors duration-300">${escapeHtml(lesson.room)}</p>
+                </div>
+              </div>
+              <div class="lesson-progress-wrap hidden mt-3 pl-[68px]">
+                <div class="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
+                  <div class="lesson-progress-bar accent-bg h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Переключение дня недели
+      window.selectDay = function (dayKey) {
+        currentDayKey = SCHEDULE_DATA[dayKey] ? dayKey : getTodayDayKey();
+        syncDaySwitcherUI();
+        renderLessons(currentDayKey);
+        updateScheduleTimer();
+      };
+
+      // Быстрый возврат на сегодняшний учебный день
+      window.jumpToToday = function () {
+        selectDay(getTodayDayKey());
+      };
+
+      // Работа с localStorage (только тема и акцентный цвет)
+      function readStorage(key, fallback) {
+        try {
+          return localStorage.getItem(key) || fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {
+          // Игнорируем ограничения sandbox-режима
+        }
+      }
+
+      // Применение тёмной / светлой темы
+      window.applyTheme = function (theme) {
+        currentTheme = theme === 'light' ? 'light' : 'dark';
+        if (currentTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        writeStorage(STORAGE_THEME_KEY, currentTheme);
+        syncSettingsUI();
+      };
+
+      // Применение акцентного цвета
+      window.applyAccent = function (accentKey) {
+        const preset = ACCENT_PRESETS[accentKey] ? accentKey : 'violet';
+        currentAccentKey = preset;
+        const p = ACCENT_PRESETS[preset];
+        const root = document.documentElement.style;
+
+        root.setProperty('--accent-main', p.main);
+        root.setProperty('--accent-from', p.from);
+        root.setProperty('--accent-via', p.via);
+        root.setProperty('--accent-to', p.to);
+        root.setProperty('--accent-text', p.text);
+        root.setProperty('--accent-soft-bg', p.softBg);
+        root.setProperty('--accent-soft-border', p.softBorder);
+
+        writeStorage(STORAGE_ACCENT_KEY, preset);
+        syncSettingsUI();
+      };
+
+      // Плавное открытие / закрытие окна настроек
+      window.toggleSettingsModal = function (show) {
+        const modal = document.getElementById('settings-modal');
+        if (!modal) return;
+
+        if (modalCloseTimer) {
+          clearTimeout(modalCloseTimer);
+          modalCloseTimer = null;
+        }
+
+        if (show) {
+          modal.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              modal.classList.add('modal-open');
+            });
+          });
+        } else {
+          modal.classList.remove('modal-open');
+          modalCloseTimer = setTimeout(() => {
+            modal.classList.add('hidden');
+          }, 250);
+        }
+      };
+
+      function syncSettingsUI() {
+        const darkBtn = document.getElementById('theme-btn-dark');
+        const lightBtn = document.getElementById('theme-btn-light');
+        const accentLabel = document.getElementById('accent-name-label');
+
+        if (darkBtn && lightBtn) {
+          const activeClass = 'bg-white dark:bg-[#2A2F42] text-slate-900 dark:text-white shadow-sm';
+          const inactiveClass = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+
+          darkBtn.className = `py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+            currentTheme === 'dark' ? activeClass : inactiveClass
+          }`;
+          lightBtn.className = `py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+            currentTheme === 'light' ? activeClass : inactiveClass
+          }`;
+        }
+
+        if (accentLabel && ACCENT_PRESETS[currentAccentKey]) {
+          accentLabel.textContent = ACCENT_PRESETS[currentAccentKey].name;
+        }
+
+        document.querySelectorAll('[data-accent-choice]').forEach((btn) => {
+          const key = btn.getAttribute('data-accent-choice');
+          const checkIcon = btn.querySelector('svg');
+          if (key === currentAccentKey) {
+            btn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-800', 'dark:ring-white', 'dark:ring-offset-[#1E2230]', 'scale-105');
+            if (checkIcon) checkIcon.classList.remove('hidden');
+          } else {
+            btn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800', 'dark:ring-white', 'dark:ring-offset-[#1E2230]', 'scale-105');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }
+        });
+      }
+
+      function renderAccentSwatches() {
+        const container = document.getElementById('accent-swatches');
+        if (!container) return;
+        container.innerHTML = '';
+
+        Object.entries(ACCENT_PRESETS).forEach(([key, preset]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-accent-choice', key);
+          btn.setAttribute('aria-label', preset.name);
+          btn.title = preset.name;
+          btn.style.backgroundColor = preset.main;
+          btn.className = 'w-full aspect-square rounded-full flex items-center justify-center text-white transition-all active:scale-95';
+          btn.innerHTML = `<svg class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`;
+          btn.onclick = () => applyAccent(key);
+          container.appendChild(btn);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleSettingsModal(false);
+      });
+
+      function timeToSeconds(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 3600 + m * 60;
+      }
+
+      function formatRemaining(totalSec) {
+        const sec = Math.max(0, Math.floor(totalSec));
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+      }
+
+      function formatBreakDuration(durationSec) {
+        const totalMin = Math.round(Math.max(0, durationSec) / 60);
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (h > 0 && m > 0) return `${h} ч ${m} мин`;
+        if (h > 0) return `${h} ч`;
+        return `${m} мин`;
+      }
+
+      // Обновление часов и живого отсчёта
+      function updateScheduleTimer() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+        // Автоматическое переключение при наступлении нового дня в полночь
+        const actualTodayKey = getTodayDayKey();
+        if (actualTodayKey !== lastKnownTodayKey) {
+          lastKnownTodayKey = actualTodayKey;
+          selectDay(actualTodayKey);
+          return;
+        }
+
+        const clockEl = document.getElementById('live-clock');
+        const labelEl = document.getElementById('status-label');
+        const countdownEl = document.getElementById('status-countdown');
+        const dotEl = document.getElementById('status-dot');
+        const todayBtnEl = document.getElementById('today-jump-btn');
+        const rows = Array.from(document.querySelectorAll('.lesson-row'));
+
+        if (!clockEl || !rows.length) return;
+
+        clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+        const selectedDayData = SCHEDULE_DATA[currentDayKey];
+        const isTodaySelected = selectedDayData && now.getDay() === selectedDayData.jsDay;
+
+        // Если выбран другой день недели (не сегодняшний)
+        if (!isTodaySelected) {
+          const timedCount = rows.filter((el) => el.dataset.ignoreTiming !== 'true').length;
+          labelEl.textContent = `Расписание на ${selectedDayData.label} • ${timedCount} ур.`;
+          countdownEl.classList.add('hidden');
+          if (todayBtnEl) {
+            todayBtnEl.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            todayBtnEl.classList.add('opacity-100', 'scale-100');
+          }
+          dotEl.className = 'w-2.5 h-2.5 rounded-full bg-white/75 shrink-0 transition-all duration-300';
+
+          rows.forEach((el) => {
+            el.classList.remove('lesson-active-card', 'ring-1', 'ring-amber-400/50', 'opacity-50');
+            const badge = el.querySelector('.lesson-badge');
+            const wrap = el.querySelector('.lesson-progress-wrap');
+            if (badge) badge.classList.add('hidden');
+            if (wrap) wrap.classList.add('hidden');
+          });
+          return;
+        }
+
+        // Выбран сегодняшний день недели — показываем живой отсчёт
+        countdownEl.classList.remove('hidden');
+        if (todayBtnEl) {
+          todayBtnEl.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+          todayBtnEl.classList.remove('opacity-100', 'scale-100');
+        }
+
+        const lessons = rows.map((el) => ({
+          el,
+          id: Number(el.dataset.lessonId),
+          title: el.dataset.title,
+          ignoreTiming: el.dataset.ignoreTiming === 'true',
+          startSec: timeToSeconds(el.dataset.start),
+          endSec: timeToSeconds(el.dataset.end),
+          badgeEl: el.querySelector('.lesson-badge'),
+          progressWrap: el.querySelector('.lesson-progress-wrap'),
+          progressBar: el.querySelector('.lesson-progress-bar'),
+        }));
+
+        const timedLessons = lessons.filter((l) => !l.ignoreTiming);
+        const activeLessons = timedLessons.filter(
+          (l) => currentSec >= l.startSec && currentSec < l.endSec
+        );
+        const futureLessons = timedLessons.filter((l) => l.startSec > currentSec);
+
+        if (activeLessons.length > 0) {
+          const endOfSlotSec = Math.max(...activeLessons.map((l) => l.endSec));
+          const leftSec = endOfSlotSec - currentSec;
+          const activeTitles = activeLessons.map((l) => l.title).join(', ');
+          const hasNextAfter = futureLessons.length > 0;
+
+          labelEl.textContent = hasNextAfter
+            ? `Идёт урок (${activeTitles}) • До перемены`
+            : `Идёт урок (${activeTitles}) • До конца уроков`;
+          countdownEl.textContent = formatRemaining(leftSec);
+          dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-300 status-dot-live shrink-0 transition-all duration-300';
+        } else if (futureLessons.length > 0) {
+          const nextStartSec = futureLessons[0].startSec;
+          const nextLessons = futureLessons.filter((l) => l.startSec === nextStartSec);
+          const leftSec = nextStartSec - currentSec;
+          const isBeforeFirst = currentSec < timedLessons[0].startSec;
+          const nextTitles = nextLessons.map((l) => l.title).join(', ');
+
+          if (isBeforeFirst) {
+            labelEl.textContent = `До урока «${nextTitles}»`;
+          } else {
+            const passedLessons = timedLessons.filter((l) => l.endSec <= currentSec);
+            const prevEndSec = passedLessons.length > 0
+              ? Math.max(...passedLessons.map((l) => l.endSec))
+              : nextStartSec;
+            const breakLengthText = formatBreakDuration(nextStartSec - prevEndSec);
+
+            labelEl.textContent = `Перемена (${breakLengthText}) • До урока «${nextTitles}»`;
+          }
+
+          countdownEl.textContent = formatRemaining(leftSec);
+          dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-300 shrink-0 transition-all duration-300';
+        } else {
+          labelEl.textContent = 'Уроки на сегодня окончены';
+          countdownEl.textContent = 'Завершено';
+          dotEl.className = 'w-2.5 h-2.5 rounded-full bg-white/60 shrink-0 transition-all duration-300';
+        }
+
+        const nextStartSec = activeLessons.length === 0 && futureLessons.length > 0
+          ? futureLessons[0].startSec
+          : null;
+
+        lessons.forEach((l) => {
+          l.el.classList.remove('lesson-active-card', 'ring-1', 'ring-amber-400/50', 'opacity-50');
+          l.badgeEl.classList.add('hidden');
+          l.progressWrap.classList.add('hidden');
+
+          if (l.ignoreTiming) {
+            return;
+          }
+
+          const isActive = activeLessons.some((a) => a.id === l.id);
+          const isNext = nextStartSec !== null && l.startSec === nextStartSec;
+          const isPassed = currentSec >= l.endSec;
+
+          if (isActive) {
+            l.el.classList.add('lesson-active-card');
+            l.badgeEl.textContent = `Осталось ${formatRemaining(l.endSec - currentSec)}`;
+            l.badgeEl.className = 'lesson-badge accent-bg shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white tabular-nums';
+
+            const duration = l.endSec - l.startSec;
+            const elapsed = currentSec - l.startSec;
+            const pct = Math.min(100, Math.max(0, (elapsed / duration) * 100));
+            l.progressWrap.classList.remove('hidden');
+            l.progressBar.style.width = `${pct.toFixed(1)}%`;
+          } else if (isNext) {
+            l.el.classList.add('ring-1', 'ring-amber-400/50');
+            l.badgeEl.textContent = 'Следующий';
+            l.badgeEl.className = 'lesson-badge shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300';
+          } else if (isPassed) {
+            l.el.classList.add('opacity-50');
+          }
+        });
+      }
+
+      // Инициализация виджета (всегда открывается сегодняшний день недели)
+      renderDaySwitcher();
+      renderAccentSwatches();
+      applyTheme(readStorage(STORAGE_THEME_KEY, 'dark'));
+      applyAccent(readStorage(STORAGE_ACCENT_KEY, 'violet'));
+      selectDay(getTodayDayKey());
+      setInterval(updateScheduleTimer, 1000);
+    })();
+  </script>
+</body>
+</html>
+```
