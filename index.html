@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru" class="dark">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Расписание • 6Б</title>
   <style>
-    /* Светлая тема по умолчанию; тёмная графитовая тема активируется классом .dark на <html> */
+    /* Базовые переменные оформления (светлая тема по умолчанию, переопределяется .dark) */
     :root {
       --bg-body: #f4f6fb;
       --bg-card: #ffffff;
@@ -38,7 +39,7 @@
       --on-accent-dots: rgba(255, 255, 255, 0.16);
     }
 
-    /* Тёмная графитовая тема (#0f1117 фон и #181b23 карточки) */
+    /* Тёмная тема (#0f1117 фон и #181b23 карточки) */
     html.dark {
       --bg-body: #0f1117;
       --bg-card: #181b23;
@@ -62,10 +63,10 @@
       padding: 0;
       width: 100%;
       min-height: 100vh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
@@ -86,7 +87,7 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px 40px;
+      padding: 12px 14px 36px;
       display: flex;
       flex-direction: column;
     }
@@ -100,7 +101,7 @@
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-header);
       overflow: hidden;
-      transition: background-color 0.24s ease, box-shadow 0.24s ease, color 0.2s ease;
+      transition: background 0.3s ease, box-shadow 0.3s ease, color 0.25s ease;
     }
 
     .header-pattern {
@@ -140,7 +141,7 @@
       min-width: 0;
     }
 
-    /* Заголовок никогда не сжимается в «...» на узких экранах */
+    /* Заголовок не сжимается в многоточие на узких экранах */
     .brand-title {
       margin: 0;
       font-size: 15.5px;
@@ -203,14 +204,18 @@
       justify-content: center;
       color: var(--on-accent-text);
       flex-shrink: 0;
-      transition: transform 0.16s ease, background-color 0.18s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .icon-action-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
 
-    /* Фиксированная высота капсулы статуса 44px во всех режимах */
+    #open-settings:active {
+      transform: scale(0.92) rotate(24deg);
+    }
+
+    /* Капсула статуса фиксированной высоты 44px */
     .status-pill {
       margin-top: 13px;
       height: 44px;
@@ -248,16 +253,12 @@
     }
 
     .status-dot.is-live {
-      animation: calmPulse 2.6s ease-in-out infinite;
+      animation: pulseRing 2s infinite;
     }
 
-    @keyframes calmPulse {
-      0%, 100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.45;
-      }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
     }
 
     .status-label {
@@ -284,7 +285,6 @@
       color: var(--on-accent-text);
       font-size: 11px;
       font-weight: 600;
-      transition: transform 0.15s ease;
     }
 
     .today-btn:active {
@@ -305,7 +305,7 @@
       display: none !important;
     }
 
-    /* Переключатель всех 7 дней недели (Пн–Вс) в один ряд */
+    /* Панель 7 дней недели в один ряд */
     .days-nav {
       margin-top: 12px;
       position: relative;
@@ -326,7 +326,7 @@
       background-color: var(--accent-main);
       border: 1px solid var(--border-color);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-      transition: transform 0.24s ease, background-color 0.2s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
       pointer-events: none;
     }
 
@@ -347,7 +347,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      transition: color 0.16s ease;
+      transition: color 0.2s ease;
     }
 
     .day-btn.is-active {
@@ -372,12 +372,14 @@
       flex-direction: column;
     }
 
-    @keyframes smoothFade {
+    @keyframes cardCascade {
       from {
         opacity: 0;
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
+        transform: translateY(0);
       }
     }
 
@@ -387,8 +389,8 @@
       border-radius: 17px;
       padding: 12px 14px;
       box-shadow: var(--shadow-card);
-      animation: smoothFade 0.2s ease both;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+      animation: cardCascade 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
       cursor: pointer;
     }
 
@@ -521,42 +523,28 @@
       font-weight: 600;
     }
 
-    /* Подсказка для добавления заметки на уроках без заметки */
-    .lesson-note-hint {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    /* Плашка сохранённой заметки / ДЗ в карточке урока */
+    /* Плашка заметки / ДЗ внутри карточки урока */
     .lesson-note-box {
       margin-top: 9px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 11px;
       background-color: var(--bg-note);
       border-left: 3px solid var(--accent-time);
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .lesson-note-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent-time);
-    }
-
-    .lesson-note-text {
+      align-items: flex-start;
+      gap: 7px;
       font-size: 12px;
       line-height: 1.38;
       color: var(--text-main);
+    }
+
+    .lesson-note-icon {
+      color: var(--accent-time);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .lesson-note-text {
       word-break: break-word;
       white-space: pre-wrap;
     }
@@ -574,13 +562,13 @@
       height: 100%;
       border-radius: 999px;
       background-color: var(--accent-main);
-      transition: width 0.4s linear;
+      transition: width 0.5s ease;
     }
 
-    /* Перемены между уроками */
+    /* Плашка перемены между уроками */
     .break-wrap {
       margin: 6px 4px;
-      animation: smoothFade 0.2s ease both;
+      animation: cardCascade 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .break-card {
@@ -641,10 +629,10 @@
       bottom: 0;
       height: 2.5px;
       background-color: var(--accent-main);
-      transition: width 0.4s linear;
+      transition: width 0.5s ease;
     }
 
-    /* Карточка выходного дня (Суббота и Воскресенье) */
+    /* Карточка выходного дня */
     .dayoff-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -656,7 +644,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      animation: smoothFade 0.2s ease both;
+      animation: cardCascade 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .dayoff-icon {
@@ -686,18 +674,18 @@
       color: var(--text-sub);
     }
 
-    /* Уведомление «Скопировано!» */
+    /* Всплывающее уведомление «Скопировано!» */
     .toast-banner {
       position: fixed;
       left: 50%;
       bottom: 22px;
       z-index: 80;
-      transform: translate(-50%, 8px);
+      transform: translate(-50%, 16px);
       padding: 10px 16px;
       border-radius: 999px;
       background-color: var(--bg-card);
       border: 1px solid var(--accent-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -705,15 +693,13 @@
       font-weight: 600;
       color: var(--text-main);
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
     }
 
     .toast-banner.is-visible {
       opacity: 1;
-      visibility: visible;
       transform: translate(-50%, 0);
     }
 
@@ -729,20 +715,20 @@
       flex-shrink: 0;
     }
 
-    /* Модальные окна без дёрганых анимаций и без кнопок раскрытия */
+    /* Модальные окна настроек и заметок */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(9, 11, 16, 0.65);
+      background: rgba(9, 11, 16, 0.66);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       padding: 16px;
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease, visibility 0.18s ease;
+      transition: opacity 0.2s ease;
     }
 
     @media (min-width: 480px) {
@@ -753,7 +739,6 @@
 
     .modal-backdrop.is-open {
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
     }
 
@@ -764,14 +749,12 @@
       border: 1px solid var(--border-color);
       border-radius: 24px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      opacity: 0;
-      transform: translateY(8px) scale(0.99);
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .modal-backdrop.is-open .modal-box {
-      opacity: 1;
       transform: translateY(0) scale(1);
     }
 
@@ -806,11 +789,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .close-btn:active {
-      transform: scale(0.94);
     }
 
     .setting-section {
@@ -854,7 +832,7 @@
       font-weight: 600;
       color: var(--text-sub);
       text-align: center;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: all 0.2s ease;
     }
 
     .theme-tab.is-active {
@@ -878,32 +856,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, box-shadow 0.16s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .swatch-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.9);
     }
 
     .swatch-btn svg {
       opacity: 0;
-      transition: opacity 0.15s ease;
+      transform: scale(0.7);
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
     .swatch-btn.is-active svg {
       opacity: 1;
+      transform: scale(1);
     }
 
     .swatch-btn.is-active {
       box-shadow: 0 0 0 2.5px var(--bg-card), 0 0 0 4.5px var(--accent-time);
     }
 
-    /* Компактное поле ввода заметок без кнопки раскрытия/полного экрана */
     .note-textarea {
       margin-top: 14px;
       width: 100%;
-      height: 104px;
-      resize: none;
+      min-height: 98px;
+      resize: vertical;
       border-radius: 14px;
       padding: 11px 12px;
       background-color: var(--bg-pill);
@@ -911,7 +890,7 @@
       font-size: 13.5px;
       line-height: 1.45;
       outline: none;
-      transition: border-color 0.16s ease;
+      transition: border-color 0.2s ease;
     }
 
     .note-textarea:focus {
@@ -933,11 +912,10 @@
       font-size: 13px;
       font-weight: 600;
       flex-shrink: 0;
-      transition: transform 0.15s ease;
     }
 
     .delete-note-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .done-btn {
@@ -949,7 +927,6 @@
       border: 1px solid var(--border-color);
       font-size: 13.5px;
       font-weight: 700;
-      transition: transform 0.15s ease, background-color 0.18s ease;
     }
 
     .done-btn:active {
@@ -1003,7 +980,7 @@
           </div>
         </div>
 
-        <!-- Капсула статуса фиксированной высоты 44px -->
+        <!-- Капсула статуса 44px -->
         <div class="status-pill">
           <div class="status-info">
             <span id="status-dot" class="status-dot"></span>
@@ -1017,13 +994,13 @@
       </div>
     </header>
 
-    <!-- Навигация по всем 7 дням недели -->
+    <!-- Навигация по 7 дням недели -->
     <nav class="days-nav" aria-label="Дни недели">
       <div id="day-slider" class="day-slider"></div>
       <div id="days-grid" class="days-grid"></div>
     </nav>
 
-    <!-- Список уроков, перемен или выходной день -->
+    <!-- Список уроков и перемен -->
     <main id="schedule-list" class="schedule-list"></main>
   </div>
 
@@ -1073,7 +1050,7 @@
     </div>
   </div>
 
-  <!-- Компактное модальное окно заметок и ДЗ к уроку (без кнопки раскрытия) -->
+  <!-- Модальное окно заметок и ДЗ к уроку -->
   <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1089,10 +1066,10 @@
         </button>
       </div>
 
-      <textarea id="note-input" class="note-textarea" placeholder="Запишите домашнее задание или заметку к уроку..."></textarea>
+      <textarea id="note-input" class="note-textarea" placeholder="Напишите домашнее задание или что нужно взять на урок..."></textarea>
 
       <div class="modal-actions">
-        <button id="delete-note-btn" type="button" class="delete-note-btn">Очистить</button>
+        <button id="delete-note-btn" type="button" class="delete-note-btn">Удалить</button>
         <button id="save-note-btn" type="button" class="done-btn">Сохранить</button>
       </div>
     </div>
@@ -1100,9 +1077,9 @@
 
   <script>
     (function () {
-      var STORAGE_THEME = 'sched_6b_theme_v9';
-      var STORAGE_ACCENT = 'sched_6b_accent_v9';
-      var STORAGE_NOTES = 'sched_6b_notes_v9';
+      var STORAGE_THEME = 'sched_6b_theme_v6';
+      var STORAGE_ACCENT = 'sched_6b_accent_v6';
+      var STORAGE_NOTES = 'sched_6b_notes_v6';
 
       function getSaved(key, fallback) {
         try {
@@ -1133,7 +1110,7 @@
         setSaved(STORAGE_NOTES, JSON.stringify(map));
       }
 
-      // 12 фиксированных акцентных цветов в сетке 6x2
+      // Ровно 12 акцентных цветов в сетке 6x2
       var COLORS = [
         {
           id: 'red',
@@ -1343,7 +1320,6 @@
 
       var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
-      // Официальное расписание 6Б (в понедельник с 0-го урока 13:05–13:40)
       var SCHEDULE = {
         mon: {
           short: 'Пн',
@@ -1527,6 +1503,20 @@
         return lines.join('\n');
       }
 
+      function copyCurrentSchedule() {
+        var text = buildScheduleText(state.selectedDay);
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast();
+          }).catch(function () {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
       function fallbackCopyText(text) {
         try {
           var ta = document.createElement('textarea');
@@ -1540,19 +1530,6 @@
           document.body.removeChild(ta);
         } catch (e) {}
         showToast();
-      }
-
-      function copyCurrentSchedule() {
-        var text = buildScheduleText(state.selectedDay);
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast();
-          }).catch(function () {
-            fallbackCopyText(text);
-          });
-        } else {
-          fallbackCopyText(text);
-        }
       }
 
       function isDarkActive() {
@@ -1750,6 +1727,12 @@
         if (metaEl) metaEl.textContent = dayObj.full + ' • ' + lesson.num + ' (' + lesson.start + '–' + lesson.end + ')';
         if (inputEl) inputEl.value = state.notes[key] || '';
         if (modalEl) modalEl.classList.add('is-open');
+
+        if (inputEl) {
+          window.setTimeout(function () {
+            inputEl.focus();
+          }, 60);
+        }
       }
 
       function closeNoteModal() {
@@ -1853,11 +1836,7 @@
 
         state.renderSig = sig;
         var html = '';
-
-        var penIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M12 20h9"/>' +
-          '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' +
-          '</svg>';
+        var animStep = 0;
 
         for (var i = 0; i < lessons.length; i++) {
           var item = lessons[i];
@@ -1887,11 +1866,14 @@
           var noteHtml = '';
           if (noteText) {
             noteHtml = '<div class="lesson-note-box">' +
-              '<div class="lesson-note-head">' + penIconSvg + '<span>Заметка • нажмите для изменения</span></div>' +
-              '<div class="lesson-note-text">' + escapeHtml(noteText) + '</div>' +
+              '<span class="lesson-note-icon" aria-hidden="true">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<path d="M12 20h9"/>' +
+                  '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' +
+                '</svg>' +
+              '</span>' +
+              '<span class="lesson-note-text">' + escapeHtml(noteText) + '</span>' +
             '</div>';
-          } else {
-            noteHtml = '<div class="lesson-note-hint">' + penIconSvg + '<span>Нажмите, чтобы добавить заметку</span></div>';
           }
 
           var progressHtml = '';
@@ -1900,7 +1882,10 @@
             progressHtml = '<div class="lesson-progress"><div class="lesson-progress-bar" style="width:' + p.toFixed(1) + '%;"></div></div>';
           }
 
-          html += '<article class="' + classes.join(' ') + '" data-lesson-index="' + i + '">' +
+          var delay = Math.min(animStep * 28, 240);
+          animStep++;
+
+          html += '<article class="' + classes.join(' ') + '" data-lesson-index="' + i + '" style="animation-delay:' + delay + 'ms;">' +
             '<div class="lesson-row">' +
               '<div class="lesson-time-col">' +
                 '<div class="time-start">' + item.start + '</div>' +
@@ -1936,4337 +1921,10 @@
                 ? Math.min(100, Math.max(0, ((nowSec - brStartSec) / (brEndSec - brStartSec)) * 100))
                 : 0;
 
-              html += '<div class="break-wrap">' +
-                '<div class="break-card' + (brNow ? ' is-current' : '') + '">' +
-                  '<div class="break-left">' +
-                    '<span class="break-dot"></span>' +
-                    '<span>Перемена • ' + item.end + '–' + nextItem.start + ' (' + brDuration + ' мин)</span>' +
-                  '</div>' +
-                  (brNow
-                    ? '<span class="break-timer">' + formatCountdown(brEndSec - nowSec) + '</span>' +
-                      '<div class="break-progress" style="width:' + brPercent.toFixed(1) + '%;"></div>'
-                    : '') +
-                '</div>' +
-              '</div>';
-            }
-          }
-        }
+              var brDelay = Math.min(animStep * 28, 240);
+              animStep++;
 
-        container.innerHTML = html;
-
-        var cards = container.querySelectorAll('.lesson-card');
-        for (var c = 0; c < cards.length; c++) {
-          cards[c].addEventListener('click', function () {
-            var idx = parseInt(this.getAttribute('data-lesson-index'), 10);
-            if (!isNaN(idx)) {
-              openNoteModal(state.selectedDay, idx);
-            }
-          });
-        }
-      }
-
-      function updateHeader(now, nowSec) {
-        var clockEl = document.getElementById('live-clock');
-        if (clockEl) {
-          clockEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
-        }
-
-        var dotEl = document.getElementById('status-dot');
-        var labelEl = document.getElementById('status-label');
-        var badgeEl = document.getElementById('countdown-badge');
-        var todayBtn = document.getElementById('today-btn');
-
-        var schoolDay = isSchoolDay();
-        var todayKey = getTodayKey();
-        var viewingToday = state.selectedDay === todayKey;
-        var selectedIsWeekend = SCHEDULE[state.selectedDay].lessons.length === 0;
-
-        if (todayBtn) {
-          todayBtn.classList.toggle('is-hidden', viewingToday);
-        }
-
-        if (!schoolDay) {
-          if (dotEl) dotEl.className = 'status-dot is-idle';
-          if (labelEl) {
-            labelEl.textContent = selectedIsWeekend
-              ? 'Выходной • уроков нет'
-              : 'Выходной • открыт ' + SCHEDULE[state.selectedDay].full.toLowerCase();
-          }
-          if (badgeEl) badgeEl.classList.add('is-hidden');
-          return;
-        }
-
-        var todayLessons = SCHEDULE[todayKey].lessons;
-        var info = getTimelineState(todayLessons, nowSec);
-
-        if (selectedIsWeekend) {
-          if (dotEl) dotEl.className = 'status-dot is-idle';
-          if (labelEl) labelEl.textContent = 'Выходной день • уроков нет';
-          if (badgeEl) badgeEl.classList.add('is-hidden');
-          return;
-        }
-
-        if (info.activeLesson !== -1) {
-          var cur = todayLessons[info.activeLesson];
-          if (dotEl) dotEl.className = 'status-dot is-live';
-          if (labelEl) labelEl.textContent = 'Идёт «' + cur.title + '»';
-          if (badgeEl) {
-            badgeEl.textContent = formatCountdown(toMin(cur.end) * 60 - nowSec);
-            badgeEl.classList.remove('is-hidden');
-          }
-          return;
-        }
-
-        if (info.activeBreak !== -1) {
-          var nxt = todayLessons[info.activeBreak + 1];
-          if (dotEl) dotEl.className = 'status-dot is-wait';
-          if (labelEl) labelEl.textContent = 'Перемена • далее «' + nxt.title + '»';
-          if (badgeEl) {
-            badgeEl.textContent = formatCountdown(toMin(nxt.start) * 60 - nowSec);
-            badgeEl.classList.remove('is-hidden');
-          }
-          return;
-        }
-
-        if (info.nextLesson !== -1) {
-          var up = todayLessons[info.nextLesson];
-          if (dotEl) dotEl.className = 'status-dot is-wait';
-          if (labelEl) labelEl.textContent = 'До урока «' + up.title + '»';
-          if (badgeEl) {
-            badgeEl.textContent = formatCountdown(toMin(up.start) * 60 - nowSec);
-            badgeEl.classList.remove('is-hidden');
-          }
-          return;
-        }
-
-        if (dotEl) dotEl.className = 'status-dot is-idle';
-        if (labelEl) labelEl.textContent = 'Уроки на сегодня закончились';
-        if (badgeEl) badgeEl.classList.add('is-hidden');
-      }
-
-      function tick() {
-        var now = new Date();
-        var todayKey = getTodayKey();
-
-        if (todayKey !== state.trackedDay) {
-          state.trackedDay = todayKey;
-          state.selectedDay = todayKey;
-          state.renderSig = '';
-        }
-
-        var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-        updateDayTabs();
-        updateHeader(now, nowSec);
-
-        var isTodayView = isSchoolDay() && state.selectedDay === todayKey;
-        var lessons = SCHEDULE[state.selectedDay].lessons;
-        var info = isTodayView
-          ? getTimelineState(lessons, nowSec)
-          : { activeLesson: -1, nextLesson: -1, activeBreak: -1 };
-
-        renderLessons(state.selectedDay, isTodayView, nowSec, info);
-      }
-
-      function setSettingsOpen(open) {
-        var modal = document.getElementById('settings-modal');
-        if (modal) modal.classList.toggle('is-open', open);
-      }
-
-      function setupEvents() {
-        var openBtn = document.getElementById('open-settings');
-        var closeBtn = document.getElementById('close-settings');
-        var doneBtn = document.getElementById('done-settings');
-        var settingsModal = document.getElementById('settings-modal');
-        var copyBtn = document.getElementById('copy-schedule-btn');
-        var todayBtn = document.getElementById('today-btn');
-
-        var closeNoteBtn = document.getElementById('close-note');
-        var saveNoteBtn = document.getElementById('save-note-btn');
-        var deleteNoteBtn = document.getElementById('delete-note-btn');
-        var noteModal = document.getElementById('note-modal');
-
-        if (openBtn) openBtn.addEventListener('click', function () { setSettingsOpen(true); });
-        if (closeBtn) closeBtn.addEventListener('click', function () { setSettingsOpen(false); });
-        if (doneBtn) doneBtn.addEventListener('click', function () { setSettingsOpen(false); });
-        if (settingsModal) {
-          settingsModal.addEventListener('click', function (e) {
-            if (e.target === settingsModal) setSettingsOpen(false);
-          });
-        }
-
-        if (copyBtn) {
-          copyBtn.addEventListener('click', copyCurrentSchedule);
-        }
-
-        if (closeNoteBtn) closeNoteBtn.addEventListener('click', closeNoteModal);
-        if (saveNoteBtn) saveNoteBtn.addEventListener('click', saveCurrentNote);
-        if (deleteNoteBtn) deleteNoteBtn.addEventListener('click', deleteCurrentNote);
-        if (noteModal) {
-          noteModal.addEventListener('click', function (e) {
-            if (e.target === noteModal) closeNoteModal();
-          });
-        }
-
-        if (todayBtn) {
-          todayBtn.addEventListener('click', function () {
-            state.selectedDay = getTodayKey();
-            state.renderSig = '';
-            tick();
-          });
-        }
-
-        var themeBtns = document.querySelectorAll('.theme-tab');
-        for (var i = 0; i < themeBtns.length; i++) {
-          themeBtns[i].addEventListener('click', function () {
-            var val = this.getAttribute('data-theme');
-            if (val === 'system' || val === 'dark' || val === 'light') {
-              state.theme = val;
-              setSaved(STORAGE_THEME, val);
-              applyAppearance();
-            }
-          });
-        }
-
-        if (mediaQuery) {
-          var onSystemChange = function () {
-            if (state.theme === 'system') applyAppearance();
-          };
-          if (mediaQuery.addEventListener) {
-            mediaQuery.addEventListener('change', onSystemChange);
-          } else if (mediaQuery.addListener) {
-            mediaQuery.addListener(onSystemChange);
-          }
-        }
-      }
-
-      function init() {
-        try {
-          buildColorSwatches();
-          buildDayButtons();
-          setupEvents();
-          applyAppearance();
-          tick();
-          window.setInterval(tick, 1000);
-        } catch (err) {
-          var box = document.getElementById('schedule-list');
-          if (box) {
-            box.innerHTML = '<div class="lesson-card">Ошибка инициализации: ' + escapeHtml(err.message) + '</div>';
-          }
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="ru" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Расписание • 6Б</title>
-  <style>
-    /* Светлая тема по умолчанию; тёмная графитовая тема активируется классом .dark на <html> */
-    :root {
-      --bg-body: #f4f6fb;
-      --bg-card: #ffffff;
-      --bg-card-extra: #f8fafd;
-      --bg-pill: #eef1f7;
-      --bg-note: rgba(15, 23, 42, 0.045);
-      --border-color: rgba(15, 23, 42, 0.08);
-      --text-main: #0f172a;
-      --text-sub: #64748b;
-      --text-muted: #94a3b8;
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-header: 0 12px 30px rgba(124, 92, 255, 0.22);
-
-      --accent-main: #7c5cff;
-      --accent-from: #6846ff;
-      --accent-via: #7c5cff;
-      --accent-to: #9678ff;
-      --accent-time: #6846ff;
-      --accent-soft: rgba(124, 92, 255, 0.10);
-      --accent-border: rgba(124, 92, 255, 0.35);
-      --accent-badge-bg: rgba(124, 92, 255, 0.14);
-      --accent-badge-text: #5b3df5;
-
-      --on-accent-text: #ffffff;
-      --on-accent-sub: rgba(255, 255, 255, 0.88);
-      --on-accent-muted: rgba(255, 255, 255, 0.78);
-      --on-accent-glass: rgba(255, 255, 255, 0.18);
-      --on-accent-glass-border: rgba(255, 255, 255, 0.24);
-      --on-accent-pill: rgba(15, 17, 23, 0.24);
-      --on-accent-dots: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Тёмная графитовая тема (#0f1117 фон и #181b23 карточки) */
-    html.dark {
-      --bg-body: #0f1117;
-      --bg-card: #181b23;
-      --bg-card-extra: #14171f;
-      --bg-pill: #13161e;
-      --bg-note: rgba(255, 255, 255, 0.04);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f4f6;
-      --text-sub: #9ca3af;
-      --text-muted: #6b7280;
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-header: 0 14px 34px rgba(0, 0, 0, 0.48);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-main);
-      transition: background-color 0.2s ease, color 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
-    button, input, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      border: none;
-      background: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .widget-wrap {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 14px 40px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Градиентная шапка с точечным паттерном */
-    .header-card {
-      position: relative;
-      border-radius: 26px;
-      background: linear-gradient(135deg, var(--accent-from) 0%, var(--accent-via) 52%, var(--accent-to) 100%);
-      color: var(--on-accent-text);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-header);
-      overflow: hidden;
-      transition: background-color 0.24s ease, box-shadow 0.24s ease, color 0.2s ease;
-    }
-
-    .header-pattern {
-      padding: 16px 15px 15px;
-      background-image: radial-gradient(var(--on-accent-dots) 1.15px, transparent 1.15px);
-      background-size: 16px 16px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .book-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background: var(--on-accent-glass);
-      border: 1px solid var(--on-accent-glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    /* Заголовок никогда не сжимается в «...» на узких экранах */
-    .brand-title {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .brand-day {
-      margin: 2px 0 0;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--on-accent-sub);
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .now-pill {
-      padding: 5px 9px;
-      border-radius: 13px;
-      background: var(--on-accent-pill);
-      border: 1px solid var(--on-accent-glass-border);
-      text-align: center;
-    }
-
-    .now-caption {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--on-accent-muted);
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-
-    .now-clock {
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .icon-action-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--on-accent-pill);
-      border: 1px solid var(--on-accent-glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--on-accent-text);
-      flex-shrink: 0;
-      transition: transform 0.16s ease, background-color 0.18s ease;
-    }
-
-    .icon-action-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Фиксированная высота капсулы статуса 44px во всех режимах */
-    .status-pill {
-      margin-top: 13px;
-      height: 44px;
-      padding: 0 13px;
-      border-radius: 16px;
-      background: var(--on-accent-glass);
-      border: 1px solid var(--on-accent-glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .status-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #34d399;
-      flex-shrink: 0;
-    }
-
-    .status-dot.is-wait {
-      background-color: #fbbf24;
-    }
-
-    .status-dot.is-idle {
-      background-color: var(--on-accent-muted);
-    }
-
-    .status-dot.is-live {
-      animation: calmPulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes calmPulse {
-      0%, 100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.45;
-      }
-    }
-
-    .status-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--on-accent-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .today-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--on-accent-glass);
-      border: 1px solid var(--on-accent-glass-border);
-      color: var(--on-accent-text);
-      font-size: 11px;
-      font-weight: 600;
-      transition: transform 0.15s ease;
-    }
-
-    .today-btn:active {
-      transform: scale(0.95);
-    }
-
-    .countdown-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--on-accent-pill);
-      color: var(--on-accent-text);
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .is-hidden {
-      display: none !important;
-    }
-
-    /* Переключатель всех 7 дней недели (Пн–Вс) в один ряд */
-    .days-nav {
-      margin-top: 12px;
-      position: relative;
-      padding: 5px;
-      border-radius: 17px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-card);
-    }
-
-    .day-slider {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      left: 5px;
-      width: calc((100% - 10px) / 7);
-      border-radius: 12px;
-      background-color: var(--accent-main);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-      transition: transform 0.24s ease, background-color 0.2s ease;
-      pointer-events: none;
-    }
-
-    .days-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-
-    .day-btn {
-      height: 36px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      transition: color 0.16s ease;
-    }
-
-    .day-btn.is-active {
-      color: var(--on-accent-text);
-    }
-
-    .today-indicator {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: var(--accent-time);
-    }
-
-    .day-btn.is-active .today-indicator {
-      background-color: var(--on-accent-text);
-    }
-
-    /* Список уроков и перемен */
-    .schedule-list {
-      margin-top: 13px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    @keyframes smoothFade {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    .lesson-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 17px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow-card);
-      animation: smoothFade 0.2s ease both;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
-      cursor: pointer;
-    }
-
-    .lesson-card:active {
-      transform: scale(0.99);
-    }
-
-    .lesson-card.is-current {
-      background-color: var(--accent-soft);
-      border-color: var(--accent-border);
-    }
-
-    .lesson-card.is-next {
-      border-color: var(--accent-border);
-    }
-
-    .lesson-card.is-extra {
-      background-color: var(--bg-card-extra);
-    }
-
-    .lesson-card.is-past {
-      opacity: 0.62;
-    }
-
-    .lesson-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lesson-time-col {
-      width: 48px;
-      flex-shrink: 0;
-    }
-
-    .time-start {
-      font-size: 13.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-time);
-      line-height: 1.2;
-    }
-
-    .lesson-card.is-extra .time-start {
-      color: var(--text-sub);
-    }
-
-    .time-end {
-      margin-top: 3px;
-      font-size: 12px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-muted);
-      line-height: 1.2;
-    }
-
-    .lesson-divider {
-      width: 2px;
-      height: 32px;
-      border-radius: 2px;
-      background-color: var(--border-color);
-      flex-shrink: 0;
-    }
-
-    .lesson-card.is-current .lesson-divider {
-      background-color: var(--accent-main);
-    }
-
-    .lesson-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .lesson-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .lesson-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lesson-meta {
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .lesson-num {
-      padding: 1px 6px;
-      border-radius: 6px;
-      background-color: var(--bg-pill);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .lesson-badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      flex-shrink: 0;
-      background-color: var(--accent-badge-bg);
-      color: var(--accent-badge-text);
-    }
-
-    .lesson-badge.is-now {
-      background-color: var(--accent-main);
-      color: var(--on-accent-text);
-      border: 1px solid var(--border-color);
-    }
-
-    .lesson-badge.is-extra {
-      background-color: var(--bg-pill);
-      color: var(--text-sub);
-      font-weight: 600;
-    }
-
-    /* Подсказка для добавления заметки на уроках без заметки */
-    .lesson-note-hint {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    /* Плашка сохранённой заметки / ДЗ в карточке урока */
-    .lesson-note-box {
-      margin-top: 9px;
-      padding: 8px 10px;
-      border-radius: 11px;
-      background-color: var(--bg-note);
-      border-left: 3px solid var(--accent-time);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .lesson-note-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent-time);
-    }
-
-    .lesson-note-text {
-      font-size: 12px;
-      line-height: 1.38;
-      color: var(--text-main);
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-
-    .lesson-progress {
-      margin-top: 9px;
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background-color: var(--bg-pill);
-      overflow: hidden;
-    }
-
-    .lesson-progress-bar {
-      height: 100%;
-      border-radius: 999px;
-      background-color: var(--accent-main);
-      transition: width 0.4s linear;
-    }
-
-    /* Перемены между уроками */
-    .break-wrap {
-      margin: 6px 4px;
-      animation: smoothFade 0.2s ease both;
-    }
-
-    .break-card {
-      position: relative;
-      overflow: hidden;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background-color: var(--bg-pill);
-      border: 1px dashed var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .break-card.is-current {
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .break-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .break-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--text-muted);
-      opacity: 0.6;
-      flex-shrink: 0;
-    }
-
-    .break-card.is-current .break-dot {
-      background-color: var(--accent-main);
-      opacity: 1;
-    }
-
-    .break-timer {
-      font-size: 11.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-time);
-      flex-shrink: 0;
-    }
-
-    .break-progress {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2.5px;
-      background-color: var(--accent-main);
-      transition: width 0.4s linear;
-    }
-
-    /* Карточка выходного дня (Суббота и Воскресенье) */
-    .dayoff-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px 20px;
-      box-shadow: var(--shadow-card);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      animation: smoothFade 0.2s ease both;
-    }
-
-    .dayoff-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent-time);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .dayoff-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .dayoff-sub {
-      margin: 5px 0 0;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-sub);
-    }
-
-    /* Уведомление «Скопировано!» */
-    .toast-banner {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      z-index: 80;
-      transform: translate(-50%, 8px);
-      padding: 10px 16px;
-      border-radius: 999px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--accent-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .toast-banner.is-visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0);
-    }
-
-    .toast-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: var(--accent-main);
-      color: var(--on-accent-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Модальные окна без дёрганых анимаций и без кнопок раскрытия */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(9, 11, 16, 0.65);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.18s ease, visibility 0.18s ease;
-    }
-
-    @media (min-width: 480px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
-
-    .modal-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 390px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      opacity: 0;
-      transform: translateY(8px) scale(0.99);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .modal-backdrop.is-open .modal-box {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 13px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .modal-subtitle {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background-color: var(--bg-pill);
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .close-btn:active {
-      transform: scale(0.94);
-    }
-
-    .setting-section {
-      margin-top: 16px;
-    }
-
-    .setting-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-    }
-
-    .setting-caption {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .setting-current {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .theme-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      padding: 4px;
-      border-radius: 14px;
-      background-color: var(--bg-pill);
-    }
-
-    .theme-tab {
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      text-align: center;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-
-    .theme-tab.is-active {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-    }
-
-    .colors-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      justify-items: center;
-    }
-
-    .swatch-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease, box-shadow 0.16s ease;
-    }
-
-    .swatch-btn:active {
-      transform: scale(0.94);
-    }
-
-    .swatch-btn svg {
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    .swatch-btn.is-active svg {
-      opacity: 1;
-    }
-
-    .swatch-btn.is-active {
-      box-shadow: 0 0 0 2.5px var(--bg-card), 0 0 0 4.5px var(--accent-time);
-    }
-
-    /* Компактное поле ввода заметок без кнопки раскрытия/полного экрана */
-    .note-textarea {
-      margin-top: 14px;
-      width: 100%;
-      height: 104px;
-      resize: none;
-      border-radius: 14px;
-      padding: 11px 12px;
-      background-color: var(--bg-pill);
-      border: 1px solid var(--border-color);
-      font-size: 13.5px;
-      line-height: 1.45;
-      outline: none;
-      transition: border-color 0.16s ease;
-    }
-
-    .note-textarea:focus {
-      border-color: var(--accent-main);
-    }
-
-    .modal-actions {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .delete-note-btn {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background-color: var(--bg-pill);
-      color: var(--text-sub);
-      font-size: 13px;
-      font-weight: 600;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .delete-note-btn:active {
-      transform: scale(0.96);
-    }
-
-    .done-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 14px;
-      background-color: var(--accent-main);
-      color: var(--on-accent-text);
-      border: 1px solid var(--border-color);
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: transform 0.15s ease, background-color 0.18s ease;
-    }
-
-    .done-btn:active {
-      transform: scale(0.98);
-    }
-
-    .full-width-btn {
-      margin-top: 20px;
-      width: 100%;
-    }
-  </style>
-</head>
-<body>
-  <div class="widget-wrap">
-    <!-- Шапка виджета -->
-    <header class="header-card">
-      <div class="header-pattern">
-        <div class="header-top">
-          <div class="brand">
-            <div class="book-badge" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-            </div>
-            <div class="brand-text">
-              <h1 class="brand-title">Расписание • 6Б</h1>
-              <p id="day-subtitle" class="brand-day">Понедельник</p>
-            </div>
-          </div>
-
-          <div class="header-controls">
-            <div class="now-pill">
-              <div class="now-caption">СЕЙЧАС</div>
-              <div id="live-clock" class="now-clock">--:--:--</div>
-            </div>
-
-            <button id="copy-schedule-btn" type="button" class="icon-action-btn" title="Скопировать расписание" aria-label="Скопировать расписание">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-            </button>
-
-            <button id="open-settings" type="button" class="icon-action-btn" title="Настройки" aria-label="Настройки">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Капсула статуса фиксированной высоты 44px -->
-        <div class="status-pill">
-          <div class="status-info">
-            <span id="status-dot" class="status-dot"></span>
-            <span id="status-label" class="status-label">Расписание 6Б</span>
-          </div>
-          <div class="status-right">
-            <button id="today-btn" type="button" class="today-btn is-hidden">Сегодня</button>
-            <span id="countdown-badge" class="countdown-badge is-hidden">--:--</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Навигация по всем 7 дням недели -->
-    <nav class="days-nav" aria-label="Дни недели">
-      <div id="day-slider" class="day-slider"></div>
-      <div id="days-grid" class="days-grid"></div>
-    </nav>
-
-    <!-- Список уроков, перемен или выходной день -->
-    <main id="schedule-list" class="schedule-list"></main>
-  </div>
-
-  <!-- Уведомление «Скопировано!» -->
-  <div id="copy-toast" class="toast-banner" role="status" aria-live="polite">
-    <span class="toast-check" aria-hidden="true">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-    </span>
-    <span>Скопировано!</span>
-  </div>
-
-  <!-- Модальное окно настроек -->
-  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modal-heading" class="modal-title">Настройки</h2>
-        <button id="close-settings" type="button" class="close-btn" aria-label="Закрыть">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="setting-section">
-        <div class="setting-head">
-          <span class="setting-caption">Тема оформления</span>
-        </div>
-        <div class="theme-tabs">
-          <button type="button" class="theme-tab" data-theme="system">Системная</button>
-          <button type="button" class="theme-tab" data-theme="dark">Тёмная</button>
-          <button type="button" class="theme-tab" data-theme="light">Светлая</button>
-        </div>
-      </div>
-
-      <div class="setting-section">
-        <div class="setting-head">
-          <span class="setting-caption">Цвет акцента</span>
-          <span id="accent-name" class="setting-current">Фиолетовый</span>
-        </div>
-        <div id="colors-grid" class="colors-grid"></div>
-      </div>
-
-      <button id="done-settings" type="button" class="done-btn full-width-btn">Готово</button>
-    </div>
-  </div>
-
-  <!-- Компактное модальное окно заметок и ДЗ к уроку (без кнопки раскрытия) -->
-  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h2 id="note-modal-title" class="modal-title">Заметка к уроку</h2>
-          <p id="note-modal-meta" class="modal-subtitle"></p>
-        </div>
-        <button id="close-note" type="button" class="close-btn" aria-label="Закрыть">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-
-      <textarea id="note-input" class="note-textarea" placeholder="Запишите домашнее задание или заметку к уроку..."></textarea>
-
-      <div class="modal-actions">
-        <button id="delete-note-btn" type="button" class="delete-note-btn">Очистить</button>
-        <button id="save-note-btn" type="button" class="done-btn">Сохранить</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var STORAGE_THEME = 'sched_6b_theme_v9';
-      var STORAGE_ACCENT = 'sched_6b_accent_v9';
-      var STORAGE_NOTES = 'sched_6b_notes_v9';
-
-      function getSaved(key, fallback) {
-        try {
-          var v = window.localStorage.getItem(key);
-          return v !== null ? v : fallback;
-        } catch (e) {
-          return fallback;
-        }
-      }
-
-      function setSaved(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {}
-      }
-
-      function loadNotes() {
-        try {
-          var raw = getSaved(STORAGE_NOTES, '{}');
-          var parsed = JSON.parse(raw);
-          return parsed && typeof parsed === 'object' ? parsed : {};
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function saveNotesMap(map) {
-        setSaved(STORAGE_NOTES, JSON.stringify(map));
-      }
-
-      // 12 фиксированных акцентных цветов в сетке 6x2
-      var COLORS = [
-        {
-          id: 'red',
-          name: 'Красный',
-          main: '#ef4444',
-          from: '#dc2626',
-          via: '#ef4444',
-          to: '#f87171',
-          darkText: false,
-          timeLight: '#dc2626',
-          timeDark: '#fca5a5',
-          badgeLight: '#b91c1c',
-          badgeDark: '#fecaca',
-          softLight: 'rgba(239, 68, 68, 0.10)',
-          softDark: 'rgba(239, 68, 68, 0.16)',
-          borderLight: 'rgba(239, 68, 68, 0.35)',
-          borderDark: 'rgba(239, 68, 68, 0.42)'
-        },
-        {
-          id: 'orange',
-          name: 'Оранжевый',
-          main: '#f97316',
-          from: '#ea580c',
-          via: '#f97316',
-          to: '#fb923c',
-          darkText: false,
-          timeLight: '#ea580c',
-          timeDark: '#fdba74',
-          badgeLight: '#c2410c',
-          badgeDark: '#fed7aa',
-          softLight: 'rgba(249, 115, 22, 0.10)',
-          softDark: 'rgba(249, 115, 22, 0.16)',
-          borderLight: 'rgba(249, 115, 22, 0.35)',
-          borderDark: 'rgba(249, 115, 22, 0.42)'
-        },
-        {
-          id: 'yellow',
-          name: 'Жёлтый',
-          main: '#eab308',
-          from: '#eab308',
-          via: '#facc15',
-          to: '#fde047',
-          darkText: true,
-          timeLight: '#a16207',
-          timeDark: '#fde047',
-          badgeLight: '#854d0e',
-          badgeDark: '#fef08a',
-          softLight: 'rgba(234, 179, 8, 0.13)',
-          softDark: 'rgba(234, 179, 8, 0.16)',
-          borderLight: 'rgba(202, 138, 4, 0.38)',
-          borderDark: 'rgba(250, 204, 21, 0.42)'
-        },
-        {
-          id: 'green',
-          name: 'Зелёный',
-          main: '#22c55e',
-          from: '#16a34a',
-          via: '#22c55e',
-          to: '#4ade80',
-          darkText: false,
-          timeLight: '#15803d',
-          timeDark: '#86efac',
-          badgeLight: '#166534',
-          badgeDark: '#bbf7d0',
-          softLight: 'rgba(34, 197, 94, 0.10)',
-          softDark: 'rgba(34, 197, 94, 0.16)',
-          borderLight: 'rgba(34, 197, 94, 0.35)',
-          borderDark: 'rgba(34, 197, 94, 0.42)'
-        },
-        {
-          id: 'cyan',
-          name: 'Голубой',
-          main: '#06b6d4',
-          from: '#0891b2',
-          via: '#06b6d4',
-          to: '#22d3ee',
-          darkText: false,
-          timeLight: '#0e7490',
-          timeDark: '#67e8f9',
-          badgeLight: '#0e7490',
-          badgeDark: '#a5f3fc',
-          softLight: 'rgba(6, 182, 212, 0.10)',
-          softDark: 'rgba(6, 182, 212, 0.16)',
-          borderLight: 'rgba(6, 182, 212, 0.35)',
-          borderDark: 'rgba(6, 182, 212, 0.42)'
-        },
-        {
-          id: 'blue',
-          name: 'Синий',
-          main: '#3b82f6',
-          from: '#2563eb',
-          via: '#3b82f6',
-          to: '#60a5fa',
-          darkText: false,
-          timeLight: '#2563eb',
-          timeDark: '#93c5fd',
-          badgeLight: '#1d4ed8',
-          badgeDark: '#bfdbfe',
-          softLight: 'rgba(59, 130, 246, 0.10)',
-          softDark: 'rgba(59, 130, 246, 0.16)',
-          borderLight: 'rgba(59, 130, 246, 0.35)',
-          borderDark: 'rgba(59, 130, 246, 0.42)'
-        },
-        {
-          id: 'violet',
-          name: 'Фиолетовый',
-          main: '#7c5cff',
-          from: '#6846ff',
-          via: '#7c5cff',
-          to: '#9678ff',
-          darkText: false,
-          timeLight: '#6846ff',
-          timeDark: '#a58eff',
-          badgeLight: '#5b3df5',
-          badgeDark: '#c4b5fd',
-          softLight: 'rgba(124, 92, 255, 0.10)',
-          softDark: 'rgba(124, 92, 255, 0.16)',
-          borderLight: 'rgba(124, 92, 255, 0.35)',
-          borderDark: 'rgba(124, 92, 255, 0.42)'
-        },
-        {
-          id: 'pink',
-          name: 'Розовый',
-          main: '#ec4899',
-          from: '#db2777',
-          via: '#ec4899',
-          to: '#f472b6',
-          darkText: false,
-          timeLight: '#db2777',
-          timeDark: '#f9a8d4',
-          badgeLight: '#be185d',
-          badgeDark: '#fbcfe8',
-          softLight: 'rgba(236, 72, 153, 0.10)',
-          softDark: 'rgba(236, 72, 153, 0.16)',
-          borderLight: 'rgba(236, 72, 153, 0.35)',
-          borderDark: 'rgba(236, 72, 153, 0.42)'
-        },
-        {
-          id: 'brown',
-          name: 'Коричневый',
-          main: '#a16207',
-          from: '#854d0e',
-          via: '#a16207',
-          to: '#ca8a04',
-          darkText: false,
-          timeLight: '#854d0e',
-          timeDark: '#eab308',
-          badgeLight: '#713f12',
-          badgeDark: '#fde047',
-          softLight: 'rgba(161, 98, 7, 0.11)',
-          softDark: 'rgba(161, 98, 7, 0.20)',
-          borderLight: 'rgba(161, 98, 7, 0.36)',
-          borderDark: 'rgba(202, 138, 4, 0.45)'
-        },
-        {
-          id: 'black',
-          name: 'Чёрный',
-          main: '#18181b',
-          from: '#09090b',
-          via: '#18181b',
-          to: '#27272a',
-          darkText: false,
-          timeLight: '#18181b',
-          timeDark: '#e4e4e7',
-          badgeLight: '#09090b',
-          badgeDark: '#f4f4f5',
-          softLight: 'rgba(24, 24, 27, 0.08)',
-          softDark: 'rgba(255, 255, 255, 0.08)',
-          borderLight: 'rgba(24, 24, 27, 0.30)',
-          borderDark: 'rgba(255, 255, 255, 0.24)'
-        },
-        {
-          id: 'gray',
-          name: 'Серый',
-          main: '#64748b',
-          from: '#475569',
-          via: '#64748b',
-          to: '#94a3b8',
-          darkText: false,
-          timeLight: '#475569',
-          timeDark: '#cbd5e1',
-          badgeLight: '#334155',
-          badgeDark: '#e2e8f0',
-          softLight: 'rgba(100, 116, 139, 0.11)',
-          softDark: 'rgba(148, 163, 184, 0.15)',
-          borderLight: 'rgba(100, 116, 139, 0.35)',
-          borderDark: 'rgba(148, 163, 184, 0.35)'
-        },
-        {
-          id: 'white',
-          name: 'Белый',
-          main: '#f8fafc',
-          from: '#ffffff',
-          via: '#f8fafc',
-          to: '#e2e8f0',
-          darkText: true,
-          timeLight: '#334155',
-          timeDark: '#f8fafc',
-          badgeLight: '#1e293b',
-          badgeDark: '#f8fafc',
-          softLight: 'rgba(15, 23, 42, 0.06)',
-          softDark: 'rgba(248, 250, 252, 0.10)',
-          borderLight: 'rgba(15, 23, 42, 0.22)',
-          borderDark: 'rgba(248, 250, 252, 0.28)'
-        }
-      ];
-
-      var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-
-      // Официальное расписание 6Б (в понедельник с 0-го урока 13:05–13:40)
-      var SCHEDULE = {
-        mon: {
-          short: 'Пн',
-          full: 'Понедельник',
-          jsDay: 1,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:40', title: 'История', room: 'каб. 20', extra: false },
-            { num: '1 урок', start: '14:00', end: '14:20', title: 'Разговоры о важном', room: 'каб. 42', extra: true },
-            { num: '2 урок', start: '14:25', end: '15:00', title: 'Английский язык', room: 'каб. 4/27', extra: false },
-            { num: '3 урок', start: '15:15', end: '15:50', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '4 урок', start: '16:05', end: '16:40', title: 'Физкультура', room: 'с/з', extra: false },
-            { num: '5 урок', start: '16:55', end: '17:30', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '6 урок', start: '17:40', end: '18:15', title: 'Литература', room: 'каб. 21', extra: false }
-          ]
-        },
-        tue: {
-          short: 'Вт',
-          full: 'Вторник',
-          jsDay: 2,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:45', title: 'Английский язык', room: 'каб. 4/27', extra: false },
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Информатика', room: 'каб. 25/45', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'Биология', room: 'каб. 42', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'Литература', room: 'каб. 21', extra: false }
-          ]
-        },
-        wed: {
-          short: 'Ср',
-          full: 'Среда',
-          jsDay: 3,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:45', title: 'История', room: 'каб. 20', extra: false },
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Физкультура', room: 'с/з', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'Труд (технология)', room: 'каб. 2/38', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'Труд (технология)', room: 'каб. 2/38', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'Музыка', room: 'каб. 3', extra: false }
-          ]
-        },
-        thu: {
-          short: 'Чт',
-          full: 'Четверг',
-          jsDay: 4,
-          lessons: [
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Физкультура', room: 'с/з', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'ИЗО', room: 'каб. 1', extra: false },
-            { num: '6 урок', start: '18:15', end: '18:55', title: 'Английский язык', room: 'каб. 4/27', extra: false }
-          ]
-        },
-        fri: {
-          short: 'Пт',
-          full: 'Пятница',
-          jsDay: 5,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:45', title: 'Россия — мои горизонты', room: 'каб. 42', extra: true },
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Литература', room: 'каб. 21', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'История', room: 'каб. 20', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'География', room: 'каб. 37', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '6 урок', start: '18:15', end: '18:55', title: 'Русский язык', room: 'каб. 21', extra: false }
-          ]
-        },
-        sat: {
-          short: 'Сб',
-          full: 'Суббота',
-          jsDay: 6,
-          lessons: []
-        },
-        sun: {
-          short: 'Вс',
-          full: 'Воскресенье',
-          jsDay: 0,
-          lessons: []
-        }
-      };
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function getNoteKey(dayKey, index) {
-        return dayKey + '_' + index;
-      }
-
-      function findColor(id) {
-        for (var i = 0; i < COLORS.length; i++) {
-          if (COLORS[i].id === id) return COLORS[i];
-        }
-        return COLORS[6];
-      }
-
-      function getTodayKey() {
-        var day = new Date().getDay();
-        for (var i = 0; i < DAY_KEYS.length; i++) {
-          if (SCHEDULE[DAY_KEYS[i]].jsDay === day) return DAY_KEYS[i];
-        }
-        return 'mon';
-      }
-
-      function isSchoolDay() {
-        var day = new Date().getDay();
-        return day >= 1 && day <= 5;
-      }
-
-      function pad2(n) {
-        return n < 10 ? '0' + n : String(n);
-      }
-
-      function toMin(hhmm) {
-        var p = hhmm.split(':');
-        return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
-      }
-
-      function formatCountdown(sec) {
-        if (sec < 0) sec = 0;
-        var h = Math.floor(sec / 3600);
-        var m = Math.floor((sec % 3600) / 60);
-        var s = sec % 60;
-        if (h > 0) return h + ':' + pad2(m) + ':' + pad2(s);
-        return pad2(m) + ':' + pad2(s);
-      }
-
-      var state = {
-        theme: getSaved(STORAGE_THEME, 'system'),
-        accent: getSaved(STORAGE_ACCENT, 'violet'),
-        notes: loadNotes(),
-        selectedDay: getTodayKey(),
-        trackedDay: getTodayKey(),
-        editingNote: null,
-        renderSig: ''
-      };
-
-      if (state.theme !== 'system' && state.theme !== 'dark' && state.theme !== 'light') {
-        state.theme = 'system';
-      }
-
-      var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var toastTimer = null;
-
-      function showToast() {
-        var toast = document.getElementById('copy-toast');
-        if (!toast) return;
-        toast.classList.add('is-visible');
-        if (toastTimer) {
-          window.clearTimeout(toastTimer);
-        }
-        toastTimer = window.setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 1800);
-      }
-
-      function buildScheduleText(dayKey) {
-        var dayObj = SCHEDULE[dayKey];
-        var lines = ['Расписание • 6Б — ' + dayObj.full];
-
-        if (!dayObj.lessons || dayObj.lessons.length === 0) {
-          lines.push('Уроков нет — Выходной день');
-          return lines.join('\n');
-        }
-
-        for (var i = 0; i < dayObj.lessons.length; i++) {
-          var l = dayObj.lessons[i];
-          var row = (i + 1) + '. ' + l.start + '–' + l.end + ' | ' + l.title + ' (' + l.num + ', ' + l.room + ')';
-          var noteText = (state.notes[getNoteKey(dayKey, i)] || '').trim();
-          if (noteText) {
-            row += '\n   Заметка: ' + noteText;
-          }
-          lines.push(row);
-        }
-
-        return lines.join('\n');
-      }
-
-      function fallbackCopyText(text) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        } catch (e) {}
-        showToast();
-      }
-
-      function copyCurrentSchedule() {
-        var text = buildScheduleText(state.selectedDay);
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast();
-          }).catch(function () {
-            fallbackCopyText(text);
-          });
-        } else {
-          fallbackCopyText(text);
-        }
-      }
-
-      function isDarkActive() {
-        if (state.theme === 'dark') return true;
-        if (state.theme === 'light') return false;
-        return mediaQuery ? mediaQuery.matches : true;
-      }
-
-      function applyAppearance() {
-        var dark = isDarkActive();
-        var htmlEl = document.documentElement;
-        if (dark) {
-          htmlEl.classList.add('dark');
-        } else {
-          htmlEl.classList.remove('dark');
-        }
-
-        var c = findColor(state.accent);
-        htmlEl.style.setProperty('--accent-main', c.main);
-        htmlEl.style.setProperty('--accent-from', c.from);
-        htmlEl.style.setProperty('--accent-via', c.via);
-        htmlEl.style.setProperty('--accent-to', c.to);
-        htmlEl.style.setProperty('--accent-time', dark ? c.timeDark : c.timeLight);
-        htmlEl.style.setProperty('--accent-soft', dark ? c.softDark : c.softLight);
-        htmlEl.style.setProperty('--accent-border', dark ? c.borderDark : c.borderLight);
-        htmlEl.style.setProperty('--accent-badge-bg', dark ? c.softDark : c.softLight);
-        htmlEl.style.setProperty('--accent-badge-text', dark ? c.badgeDark : c.badgeLight);
-
-        if (c.darkText) {
-          htmlEl.style.setProperty('--on-accent-text', '#111827');
-          htmlEl.style.setProperty('--on-accent-sub', 'rgba(17, 24, 39, 0.80)');
-          htmlEl.style.setProperty('--on-accent-muted', 'rgba(17, 24, 39, 0.68)');
-          htmlEl.style.setProperty('--on-accent-glass', 'rgba(17, 24, 39, 0.08)');
-          htmlEl.style.setProperty('--on-accent-glass-border', 'rgba(17, 24, 39, 0.14)');
-          htmlEl.style.setProperty('--on-accent-pill', 'rgba(17, 24, 39, 0.11)');
-          htmlEl.style.setProperty('--on-accent-dots', 'rgba(17, 24, 39, 0.12)');
-        } else {
-          htmlEl.style.setProperty('--on-accent-text', '#ffffff');
-          htmlEl.style.setProperty('--on-accent-sub', 'rgba(255, 255, 255, 0.88)');
-          htmlEl.style.setProperty('--on-accent-muted', 'rgba(255, 255, 255, 0.78)');
-          htmlEl.style.setProperty('--on-accent-glass', 'rgba(255, 255, 255, 0.18)');
-          htmlEl.style.setProperty('--on-accent-glass-border', 'rgba(255, 255, 255, 0.24)');
-          htmlEl.style.setProperty('--on-accent-pill', 'rgba(15, 17, 23, 0.24)');
-          htmlEl.style.setProperty('--on-accent-dots', 'rgba(255, 255, 255, 0.16)');
-        }
-
-        var themeBtns = document.querySelectorAll('.theme-tab');
-        for (var i = 0; i < themeBtns.length; i++) {
-          themeBtns[i].classList.toggle('is-active', themeBtns[i].getAttribute('data-theme') === state.theme);
-        }
-
-        var nameEl = document.getElementById('accent-name');
-        if (nameEl) nameEl.textContent = c.name;
-
-        var swatches = document.querySelectorAll('.swatch-btn');
-        for (var j = 0; j < swatches.length; j++) {
-          swatches[j].classList.toggle('is-active', swatches[j].getAttribute('data-id') === c.id);
-        }
-      }
-
-      function buildColorSwatches() {
-        var grid = document.getElementById('colors-grid');
-        if (!grid) return;
-        var out = '';
-        for (var i = 0; i < COLORS.length; i++) {
-          var item = COLORS[i];
-          var tickColor = item.darkText ? '#111827' : '#ffffff';
-          out += '<button type="button" class="swatch-btn" data-id="' + item.id + '" ' +
-            'style="background: linear-gradient(135deg, ' + item.from + ', ' + item.to + '); color: ' + tickColor + ';" ' +
-            'title="' + item.name + '" aria-label="' + item.name + '">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
-            '<polyline points="20 6 9 17 4 12"/></svg>' +
-            '</button>';
-        }
-        grid.innerHTML = out;
-
-        var btns = grid.querySelectorAll('.swatch-btn');
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].addEventListener('click', function () {
-            state.accent = this.getAttribute('data-id');
-            setSaved(STORAGE_ACCENT, state.accent);
-            applyAppearance();
-          });
-        }
-      }
-
-      function buildDayButtons() {
-        var grid = document.getElementById('days-grid');
-        if (!grid) return;
-        var out = '';
-        for (var i = 0; i < DAY_KEYS.length; i++) {
-          var key = DAY_KEYS[i];
-          out += '<button type="button" class="day-btn" data-day="' + key + '">' +
-            '<span>' + SCHEDULE[key].short + '</span>' +
-            '<span class="today-indicator is-hidden"></span>' +
-            '</button>';
-        }
-        grid.innerHTML = out;
-
-        var btns = grid.querySelectorAll('.day-btn');
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].addEventListener('click', function () {
-            var chosen = this.getAttribute('data-day');
-            if (SCHEDULE[chosen] && state.selectedDay !== chosen) {
-              state.selectedDay = chosen;
-              state.renderSig = '';
-              tick();
-            }
-          });
-        }
-      }
-
-      function updateDayTabs() {
-        var idx = DAY_KEYS.indexOf(state.selectedDay);
-        if (idx < 0) idx = 0;
-
-        var slider = document.getElementById('day-slider');
-        if (slider) {
-          slider.style.transform = 'translateX(' + (idx * 100) + '%)';
-        }
-
-        var sub = document.getElementById('day-subtitle');
-        if (sub) {
-          sub.textContent = SCHEDULE[state.selectedDay].full;
-        }
-
-        var todayKey = getTodayKey();
-        var btns = document.querySelectorAll('.day-btn');
-        for (var i = 0; i < btns.length; i++) {
-          var b = btns[i];
-          var key = b.getAttribute('data-day');
-          b.classList.toggle('is-active', key === state.selectedDay);
-          var dot = b.querySelector('.today-indicator');
-          if (dot) {
-            dot.classList.toggle('is-hidden', key !== todayKey);
-          }
-        }
-      }
-
-      function getTimelineState(lessons, nowSec) {
-        var activeLesson = -1;
-        var nextLesson = -1;
-        var activeBreak = -1;
-
-        for (var i = 0; i < lessons.length; i++) {
-          var s = toMin(lessons[i].start) * 60;
-          var e = toMin(lessons[i].end) * 60;
-
-          if (nowSec >= s && nowSec < e) {
-            activeLesson = i;
-          }
-
-          if (i < lessons.length - 1) {
-            var nextS = toMin(lessons[i + 1].start) * 60;
-            if (nowSec >= e && nowSec < nextS) {
-              activeBreak = i;
-            }
-          }
-        }
-
-        if (activeLesson === -1) {
-          for (var j = 0; j < lessons.length; j++) {
-            if (nowSec < toMin(lessons[j].start) * 60) {
-              nextLesson = j;
-              break;
-            }
-          }
-        }
-
-        return {
-          activeLesson: activeLesson,
-          nextLesson: nextLesson,
-          activeBreak: activeBreak
-        };
-      }
-
-      function openNoteModal(dayKey, index) {
-        var dayObj = SCHEDULE[dayKey];
-        if (!dayObj || !dayObj.lessons[index]) return;
-        var lesson = dayObj.lessons[index];
-        var key = getNoteKey(dayKey, index);
-
-        state.editingNote = {
-          dayKey: dayKey,
-          index: index,
-          key: key
-        };
-
-        var titleEl = document.getElementById('note-modal-title');
-        var metaEl = document.getElementById('note-modal-meta');
-        var inputEl = document.getElementById('note-input');
-        var modalEl = document.getElementById('note-modal');
-
-        if (titleEl) titleEl.textContent = lesson.title;
-        if (metaEl) metaEl.textContent = dayObj.full + ' • ' + lesson.num + ' (' + lesson.start + '–' + lesson.end + ')';
-        if (inputEl) inputEl.value = state.notes[key] || '';
-        if (modalEl) modalEl.classList.add('is-open');
-      }
-
-      function closeNoteModal() {
-        var modalEl = document.getElementById('note-modal');
-        if (modalEl) modalEl.classList.remove('is-open');
-        state.editingNote = null;
-      }
-
-      function saveCurrentNote() {
-        if (!state.editingNote) return;
-        var inputEl = document.getElementById('note-input');
-        var val = inputEl ? inputEl.value.trim() : '';
-
-        if (val) {
-          state.notes[state.editingNote.key] = val;
-        } else {
-          delete state.notes[state.editingNote.key];
-        }
-
-        saveNotesMap(state.notes);
-        state.renderSig = '';
-        closeNoteModal();
-        tick();
-      }
-
-      function deleteCurrentNote() {
-        if (!state.editingNote) return;
-        delete state.notes[state.editingNote.key];
-        saveNotesMap(state.notes);
-        state.renderSig = '';
-        closeNoteModal();
-        tick();
-      }
-
-      function renderLessons(dayKey, isTodayView, nowSec, info) {
-        var container = document.getElementById('schedule-list');
-        if (!container) return;
-
-        var lessons = SCHEDULE[dayKey].lessons;
-        var notesHash = '';
-        for (var n = 0; n < lessons.length; n++) {
-          notesHash += (state.notes[getNoteKey(dayKey, n)] || '') + '§';
-        }
-
-        var sig = [
-          dayKey,
-          isTodayView ? '1' : '0',
-          info.activeLesson,
-          info.nextLesson,
-          info.activeBreak,
-          isTodayView && lessons.length > 0 ? Math.floor(nowSec / 60) : '0',
-          notesHash
-        ].join('|');
-
-        if (lessons.length === 0) {
-          if (state.renderSig === sig) return;
-          state.renderSig = sig;
-          container.innerHTML = '<div class="dayoff-card">' +
-            '<div class="dayoff-icon" aria-hidden="true">' +
-              '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-                '<circle cx="12" cy="12" r="4"/>' +
-                '<path d="M12 2v2"/>' +
-                '<path d="M12 20v2"/>' +
-                '<path d="m4.93 4.93 1.41 1.41"/>' +
-                '<path d="m17.66 17.66 1.41 1.41"/>' +
-                '<path d="M2 12h2"/>' +
-                '<path d="M20 12h2"/>' +
-                '<path d="m6.34 17.66-1.41 1.41"/>' +
-                '<path d="m19.07 4.93-1.41 1.41"/>' +
-              '</svg>' +
-            '</div>' +
-            '<h3 class="dayoff-title">Уроков нет</h3>' +
-            '<p class="dayoff-sub">Выходной день • можно отдыхать</p>' +
-          '</div>';
-          return;
-        }
-
-        if (state.renderSig === sig) {
-          if (isTodayView && info.activeLesson !== -1) {
-            var cur = lessons[info.activeLesson];
-            var s0 = toMin(cur.start) * 60;
-            var e0 = toMin(cur.end) * 60;
-            var pct = Math.min(100, Math.max(0, ((nowSec - s0) / (e0 - s0)) * 100));
-            var bar = container.querySelector('.lesson-card.is-current .lesson-progress-bar');
-            if (bar) bar.style.width = pct.toFixed(1) + '%';
-          }
-
-          if (isTodayView && info.activeBreak !== -1) {
-            var b1 = lessons[info.activeBreak];
-            var b2 = lessons[info.activeBreak + 1];
-            var bs = toMin(b1.end) * 60;
-            var be = toMin(b2.start) * 60;
-            var bpct = Math.min(100, Math.max(0, ((nowSec - bs) / (be - bs)) * 100));
-            var bt = container.querySelector('.break-card.is-current .break-timer');
-            var bp = container.querySelector('.break-card.is-current .break-progress');
-            if (bt) bt.textContent = formatCountdown(be - nowSec);
-            if (bp) bp.style.width = bpct.toFixed(1) + '%';
-          }
-          return;
-        }
-
-        state.renderSig = sig;
-        var html = '';
-
-        var penIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M12 20h9"/>' +
-          '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' +
-          '</svg>';
-
-        for (var i = 0; i < lessons.length; i++) {
-          var item = lessons[i];
-          var startS = toMin(item.start) * 60;
-          var endS = toMin(item.end) * 60;
-
-          var isCur = isTodayView && info.activeLesson === i;
-          var isNxt = isTodayView && info.activeLesson === -1 && info.nextLesson === i;
-          var isPast = isTodayView && nowSec >= endS;
-
-          var classes = ['lesson-card'];
-          if (isCur) classes.push('is-current');
-          if (isNxt) classes.push('is-next');
-          if (item.extra) classes.push('is-extra');
-          if (isPast) classes.push('is-past');
-
-          var badgeHtml = '';
-          if (isCur) {
-            badgeHtml = '<span class="lesson-badge is-now">Идёт сейчас</span>';
-          } else if (isNxt) {
-            badgeHtml = '<span class="lesson-badge">Следующий</span>';
-          } else if (item.extra) {
-            badgeHtml = '<span class="lesson-badge is-extra">Внеурочно</span>';
-          }
-
-          var noteText = (state.notes[getNoteKey(dayKey, i)] || '').trim();
-          var noteHtml = '';
-          if (noteText) {
-            noteHtml = '<div class="lesson-note-box">' +
-              '<div class="lesson-note-head">' + penIconSvg + '<span>Заметка • нажмите для изменения</span></div>' +
-              '<div class="lesson-note-text">' + escapeHtml(noteText) + '</div>' +
-            '</div>';
-          } else {
-            noteHtml = '<div class="lesson-note-hint">' + penIconSvg + '<span>Нажмите, чтобы добавить заметку</span></div>';
-          }
-
-          var progressHtml = '';
-          if (isCur) {
-            var p = Math.min(100, Math.max(0, ((nowSec - startS) / (endS - startS)) * 100));
-            progressHtml = '<div class="lesson-progress"><div class="lesson-progress-bar" style="width:' + p.toFixed(1) + '%;"></div></div>';
-          }
-
-          html += '<article class="' + classes.join(' ') + '" data-lesson-index="' + i + '">' +
-            '<div class="lesson-row">' +
-              '<div class="lesson-time-col">' +
-                '<div class="time-start">' + item.start + '</div>' +
-                '<div class="time-end">' + item.end + '</div>' +
-              '</div>' +
-              '<div class="lesson-divider"></div>' +
-              '<div class="lesson-content">' +
-                '<div class="lesson-top">' +
-                  '<h3 class="lesson-title">' + escapeHtml(item.title) + '</h3>' +
-                  badgeHtml +
-                '</div>' +
-                '<div class="lesson-meta">' +
-                  '<span class="lesson-num">' + escapeHtml(item.num) + '</span>' +
-                  '<span>' + escapeHtml(item.room) + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            noteHtml +
-            progressHtml +
-          '</article>';
-
-          if (i < lessons.length - 1) {
-            var nextItem = lessons[i + 1];
-            var brStart = toMin(item.end);
-            var brEnd = toMin(nextItem.start);
-            var brDuration = Math.max(0, brEnd - brStart);
-
-            if (brDuration > 0) {
-              var brNow = isTodayView && info.activeBreak === i;
-              var brStartSec = brStart * 60;
-              var brEndSec = brEnd * 60;
-              var brPercent = brNow
-                ? Math.min(100, Math.max(0, ((nowSec - brStartSec) / (brEndSec - brStartSec)) * 100))
-                : 0;
-
-              html += '<div class="break-wrap">' +
-                '<div class="break-card' + (brNow ? ' is-current' : '') + '">' +
-                  '<div class="break-left">' +
-                    '<span class="break-dot"></span>' +
-                    '<span>Перемена • ' + item.end + '–' + nextItem.start + ' (' + brDuration + ' мин)</span>' +
-                  '</div>' +
-                  (brNow
-                    ? '<span class="break-timer">' + formatCountdown(brEndSec - nowSec) + '</span>' +
-                      '<div class="break-progress" style="width:' + brPercent.toFixed(1) + '%;"></div>'
-                    : '') +
-                '</div>' +
-              '</div>';
-            }
-          }
-        }
-
-        container.innerHTML = html;
-
-        var cards = container.querySelectorAll('.lesson-card');
-        for (var c = 0; c < cards.length; c++) {
-          cards[c].addEventListener('click', function () {
-            var idx = parseInt(this.getAttribute('data-lesson-index'), 10);
-            if (!isNaN(idx)) {
-              openNoteModal(state.selectedDay, idx);
-            }
-          });
-        }
-      }
-
-      function updateHeader(now, nowSec) {
-        var clockEl = document.getElementById('live-clock');
-        if (clockEl) {
-          clockEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
-        }
-
-        var dotEl = document.getElementById('status-dot');
-        var labelEl = document.getElementById('status-label');
-        var badgeEl = document.getElementById('countdown-badge');
-        var todayBtn = document.getElementById('today-btn');
-
-        var schoolDay = isSchoolDay();
-        var todayKey = getTodayKey();
-        var viewingToday = state.selectedDay === todayKey;
-        var selectedIsWeekend = SCHEDULE[state.selectedDay].lessons.length === 0;
-
-        if (todayBtn) {
-          todayBtn.classList.toggle('is-hidden', viewingToday);
-        }
-
-        if (!schoolDay) {
-          if (dotEl) dotEl.className = 'status-dot is-idle';
-          if (labelEl) {
-            labelEl.textContent = selectedIsWeekend
-              ? 'Выходной • уроков нет'
-              : 'Выходной • открыт ' + SCHEDULE[state.selectedDay].full.toLowerCase();
-          }
-          if (badgeEl) badgeEl.classList.add('is-hidden');
-          return;
-        }
-
-        var todayLessons = SCHEDULE[todayKey].lessons;
-        var info = getTimelineState(todayLessons, nowSec);
-
-        if (selectedIsWeekend) {
-          if (dotEl) dotEl.className = 'status-dot is-idle';
-          if (labelEl) labelEl.textContent = 'Выходной день • уроков нет';
-          if (badgeEl) badgeEl.classList.add('is-hidden');
-          return;
-        }
-
-        if (info.activeLesson !== -1) {
-          var cur = todayLessons[info.activeLesson];
-          if (dotEl) dotEl.className = 'status-dot is-live';
-          if (labelEl) labelEl.textContent = 'Идёт «' + cur.title + '»';
-          if (badgeEl) {
-            badgeEl.textContent = formatCountdown(toMin(cur.end) * 60 - nowSec);
-            badgeEl.classList.remove('is-hidden');
-          }
-          return;
-        }
-
-        if (info.activeBreak !== -1) {
-          var nxt = todayLessons[info.activeBreak + 1];
-          if (dotEl) dotEl.className = 'status-dot is-wait';
-          if (labelEl) labelEl.textContent = 'Перемена • далее «' + nxt.title + '»';
-          if (badgeEl) {
-            badgeEl.textContent = formatCountdown(toMin(nxt.start) * 60 - nowSec);
-            badgeEl.classList.remove('is-hidden');
-          }
-          return;
-        }
-
-        if (info.nextLesson !== -1) {
-          var up = todayLessons[info.nextLesson];
-          if (dotEl) dotEl.className = 'status-dot is-wait';
-          if (labelEl) labelEl.textContent = 'До урока «' + up.title + '»';
-          if (badgeEl) {
-            badgeEl.textContent = formatCountdown(toMin(up.start) * 60 - nowSec);
-            badgeEl.classList.remove('is-hidden');
-          }
-          return;
-        }
-
-        if (dotEl) dotEl.className = 'status-dot is-idle';
-        if (labelEl) labelEl.textContent = 'Уроки на сегодня закончились';
-        if (badgeEl) badgeEl.classList.add('is-hidden');
-      }
-
-      function tick() {
-        var now = new Date();
-        var todayKey = getTodayKey();
-
-        if (todayKey !== state.trackedDay) {
-          state.trackedDay = todayKey;
-          state.selectedDay = todayKey;
-          state.renderSig = '';
-        }
-
-        var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-        updateDayTabs();
-        updateHeader(now, nowSec);
-
-        var isTodayView = isSchoolDay() && state.selectedDay === todayKey;
-        var lessons = SCHEDULE[state.selectedDay].lessons;
-        var info = isTodayView
-          ? getTimelineState(lessons, nowSec)
-          : { activeLesson: -1, nextLesson: -1, activeBreak: -1 };
-
-        renderLessons(state.selectedDay, isTodayView, nowSec, info);
-      }
-
-      function setSettingsOpen(open) {
-        var modal = document.getElementById('settings-modal');
-        if (modal) modal.classList.toggle('is-open', open);
-      }
-
-      function setupEvents() {
-        var openBtn = document.getElementById('open-settings');
-        var closeBtn = document.getElementById('close-settings');
-        var doneBtn = document.getElementById('done-settings');
-        var settingsModal = document.getElementById('settings-modal');
-        var copyBtn = document.getElementById('copy-schedule-btn');
-        var todayBtn = document.getElementById('today-btn');
-
-        var closeNoteBtn = document.getElementById('close-note');
-        var saveNoteBtn = document.getElementById('save-note-btn');
-        var deleteNoteBtn = document.getElementById('delete-note-btn');
-        var noteModal = document.getElementById('note-modal');
-
-        if (openBtn) openBtn.addEventListener('click', function () { setSettingsOpen(true); });
-        if (closeBtn) closeBtn.addEventListener('click', function () { setSettingsOpen(false); });
-        if (doneBtn) doneBtn.addEventListener('click', function () { setSettingsOpen(false); });
-        if (settingsModal) {
-          settingsModal.addEventListener('click', function (e) {
-            if (e.target === settingsModal) setSettingsOpen(false);
-          });
-        }
-
-        if (copyBtn) {
-          copyBtn.addEventListener('click', copyCurrentSchedule);
-        }
-
-        if (closeNoteBtn) closeNoteBtn.addEventListener('click', closeNoteModal);
-        if (saveNoteBtn) saveNoteBtn.addEventListener('click', saveCurrentNote);
-        if (deleteNoteBtn) deleteNoteBtn.addEventListener('click', deleteCurrentNote);
-        if (noteModal) {
-          noteModal.addEventListener('click', function (e) {
-            if (e.target === noteModal) closeNoteModal();
-          });
-        }
-
-        if (todayBtn) {
-          todayBtn.addEventListener('click', function () {
-            state.selectedDay = getTodayKey();
-            state.renderSig = '';
-            tick();
-          });
-        }
-
-        var themeBtns = document.querySelectorAll('.theme-tab');
-        for (var i = 0; i < themeBtns.length; i++) {
-          themeBtns[i].addEventListener('click', function () {
-            var val = this.getAttribute('data-theme');
-            if (val === 'system' || val === 'dark' || val === 'light') {
-              state.theme = val;
-              setSaved(STORAGE_THEME, val);
-              applyAppearance();
-            }
-          });
-        }
-
-        if (mediaQuery) {
-          var onSystemChange = function () {
-            if (state.theme === 'system') applyAppearance();
-          };
-          if (mediaQuery.addEventListener) {
-            mediaQuery.addEventListener('change', onSystemChange);
-          } else if (mediaQuery.addListener) {
-            mediaQuery.addListener(onSystemChange);
-          }
-        }
-      }
-
-      function init() {
-        try {
-          buildColorSwatches();
-          buildDayButtons();
-          setupEvents();
-          applyAppearance();
-          tick();
-          window.setInterval(tick, 1000);
-        } catch (err) {
-          var box = document.getElementById('schedule-list');
-          if (box) {
-            box.innerHTML = '<div class="lesson-card">Ошибка инициализации: ' + escapeHtml(err.message) + '</div>';
-          }
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="ru" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Расписание • 6Б</title>
-  <style>
-    /* Светлая тема по умолчанию; тёмная графитовая тема активируется классом .dark на <html> */
-    :root {
-      --bg-body: #f4f6fb;
-      --bg-card: #ffffff;
-      --bg-card-extra: #f8fafd;
-      --bg-pill: #eef1f7;
-      --bg-note: rgba(15, 23, 42, 0.045);
-      --border-color: rgba(15, 23, 42, 0.08);
-      --text-main: #0f172a;
-      --text-sub: #64748b;
-      --text-muted: #94a3b8;
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-header: 0 12px 30px rgba(124, 92, 255, 0.22);
-
-      --accent-main: #7c5cff;
-      --accent-from: #6846ff;
-      --accent-via: #7c5cff;
-      --accent-to: #9678ff;
-      --accent-time: #6846ff;
-      --accent-soft: rgba(124, 92, 255, 0.10);
-      --accent-border: rgba(124, 92, 255, 0.35);
-      --accent-badge-bg: rgba(124, 92, 255, 0.14);
-      --accent-badge-text: #5b3df5;
-
-      --on-accent-text: #ffffff;
-      --on-accent-sub: rgba(255, 255, 255, 0.88);
-      --on-accent-muted: rgba(255, 255, 255, 0.78);
-      --on-accent-glass: rgba(255, 255, 255, 0.18);
-      --on-accent-glass-border: rgba(255, 255, 255, 0.24);
-      --on-accent-pill: rgba(15, 17, 23, 0.24);
-      --on-accent-dots: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Тёмная графитовая тема (#0f1117 фон и #181b23 карточки) */
-    html.dark {
-      --bg-body: #0f1117;
-      --bg-card: #181b23;
-      --bg-card-extra: #14171f;
-      --bg-pill: #13161e;
-      --bg-note: rgba(255, 255, 255, 0.04);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f4f6;
-      --text-sub: #9ca3af;
-      --text-muted: #6b7280;
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-header: 0 14px 34px rgba(0, 0, 0, 0.48);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-main);
-      transition: background-color 0.2s ease, color 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
-    button, input, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      border: none;
-      background: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .widget-wrap {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 14px 40px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Градиентная шапка с точечным паттерном */
-    .header-card {
-      position: relative;
-      border-radius: 26px;
-      background: linear-gradient(135deg, var(--accent-from) 0%, var(--accent-via) 52%, var(--accent-to) 100%);
-      color: var(--on-accent-text);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-header);
-      overflow: hidden;
-      transition: background-color 0.24s ease, box-shadow 0.24s ease, color 0.2s ease;
-    }
-
-    .header-pattern {
-      padding: 16px 15px 15px;
-      background-image: radial-gradient(var(--on-accent-dots) 1.15px, transparent 1.15px);
-      background-size: 16px 16px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .book-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background: var(--on-accent-glass);
-      border: 1px solid var(--on-accent-glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    /* Заголовок никогда не сжимается в «...» на узких экранах */
-    .brand-title {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .brand-day {
-      margin: 2px 0 0;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--on-accent-sub);
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .now-pill {
-      padding: 5px 9px;
-      border-radius: 13px;
-      background: var(--on-accent-pill);
-      border: 1px solid var(--on-accent-glass-border);
-      text-align: center;
-    }
-
-    .now-caption {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--on-accent-muted);
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-
-    .now-clock {
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .icon-action-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--on-accent-pill);
-      border: 1px solid var(--on-accent-glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--on-accent-text);
-      flex-shrink: 0;
-      transition: transform 0.16s ease, background-color 0.18s ease;
-    }
-
-    .icon-action-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Фиксированная высота капсулы статуса 44px во всех режимах */
-    .status-pill {
-      margin-top: 13px;
-      height: 44px;
-      padding: 0 13px;
-      border-radius: 16px;
-      background: var(--on-accent-glass);
-      border: 1px solid var(--on-accent-glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .status-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #34d399;
-      flex-shrink: 0;
-    }
-
-    .status-dot.is-wait {
-      background-color: #fbbf24;
-    }
-
-    .status-dot.is-idle {
-      background-color: var(--on-accent-muted);
-    }
-
-    .status-dot.is-live {
-      animation: calmPulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes calmPulse {
-      0%, 100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.45;
-      }
-    }
-
-    .status-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--on-accent-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .today-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--on-accent-glass);
-      border: 1px solid var(--on-accent-glass-border);
-      color: var(--on-accent-text);
-      font-size: 11px;
-      font-weight: 600;
-      transition: transform 0.15s ease;
-    }
-
-    .today-btn:active {
-      transform: scale(0.95);
-    }
-
-    .countdown-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--on-accent-pill);
-      color: var(--on-accent-text);
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .is-hidden {
-      display: none !important;
-    }
-
-    /* Переключатель всех 7 дней недели (Пн–Вс) в один ряд */
-    .days-nav {
-      margin-top: 12px;
-      position: relative;
-      padding: 5px;
-      border-radius: 17px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-card);
-    }
-
-    .day-slider {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      left: 5px;
-      width: calc((100% - 10px) / 7);
-      border-radius: 12px;
-      background-color: var(--accent-main);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-      transition: transform 0.24s ease, background-color 0.2s ease;
-      pointer-events: none;
-    }
-
-    .days-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-
-    .day-btn {
-      height: 36px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      transition: color 0.16s ease;
-    }
-
-    .day-btn.is-active {
-      color: var(--on-accent-text);
-    }
-
-    .today-indicator {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: var(--accent-time);
-    }
-
-    .day-btn.is-active .today-indicator {
-      background-color: var(--on-accent-text);
-    }
-
-    /* Список уроков и перемен */
-    .schedule-list {
-      margin-top: 13px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    @keyframes smoothFade {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    .lesson-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 17px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow-card);
-      animation: smoothFade 0.2s ease both;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
-      cursor: pointer;
-    }
-
-    .lesson-card:active {
-      transform: scale(0.99);
-    }
-
-    .lesson-card.is-current {
-      background-color: var(--accent-soft);
-      border-color: var(--accent-border);
-    }
-
-    .lesson-card.is-next {
-      border-color: var(--accent-border);
-    }
-
-    .lesson-card.is-extra {
-      background-color: var(--bg-card-extra);
-    }
-
-    .lesson-card.is-past {
-      opacity: 0.62;
-    }
-
-    .lesson-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lesson-time-col {
-      width: 48px;
-      flex-shrink: 0;
-    }
-
-    .time-start {
-      font-size: 13.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-time);
-      line-height: 1.2;
-    }
-
-    .lesson-card.is-extra .time-start {
-      color: var(--text-sub);
-    }
-
-    .time-end {
-      margin-top: 3px;
-      font-size: 12px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-muted);
-      line-height: 1.2;
-    }
-
-    .lesson-divider {
-      width: 2px;
-      height: 32px;
-      border-radius: 2px;
-      background-color: var(--border-color);
-      flex-shrink: 0;
-    }
-
-    .lesson-card.is-current .lesson-divider {
-      background-color: var(--accent-main);
-    }
-
-    .lesson-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .lesson-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .lesson-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lesson-meta {
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .lesson-num {
-      padding: 1px 6px;
-      border-radius: 6px;
-      background-color: var(--bg-pill);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .lesson-badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      flex-shrink: 0;
-      background-color: var(--accent-badge-bg);
-      color: var(--accent-badge-text);
-    }
-
-    .lesson-badge.is-now {
-      background-color: var(--accent-main);
-      color: var(--on-accent-text);
-      border: 1px solid var(--border-color);
-    }
-
-    .lesson-badge.is-extra {
-      background-color: var(--bg-pill);
-      color: var(--text-sub);
-      font-weight: 600;
-    }
-
-    /* Подсказка для добавления заметки на уроках без заметки */
-    .lesson-note-hint {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    /* Плашка сохранённой заметки / ДЗ в карточке урока */
-    .lesson-note-box {
-      margin-top: 9px;
-      padding: 8px 10px;
-      border-radius: 11px;
-      background-color: var(--bg-note);
-      border-left: 3px solid var(--accent-time);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .lesson-note-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent-time);
-    }
-
-    .lesson-note-text {
-      font-size: 12px;
-      line-height: 1.38;
-      color: var(--text-main);
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-
-    .lesson-progress {
-      margin-top: 9px;
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background-color: var(--bg-pill);
-      overflow: hidden;
-    }
-
-    .lesson-progress-bar {
-      height: 100%;
-      border-radius: 999px;
-      background-color: var(--accent-main);
-      transition: width 0.4s linear;
-    }
-
-    /* Перемены между уроками */
-    .break-wrap {
-      margin: 6px 4px;
-      animation: smoothFade 0.2s ease both;
-    }
-
-    .break-card {
-      position: relative;
-      overflow: hidden;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background-color: var(--bg-pill);
-      border: 1px dashed var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .break-card.is-current {
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .break-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .break-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--text-muted);
-      opacity: 0.6;
-      flex-shrink: 0;
-    }
-
-    .break-card.is-current .break-dot {
-      background-color: var(--accent-main);
-      opacity: 1;
-    }
-
-    .break-timer {
-      font-size: 11.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-time);
-      flex-shrink: 0;
-    }
-
-    .break-progress {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2.5px;
-      background-color: var(--accent-main);
-      transition: width 0.4s linear;
-    }
-
-    /* Карточка выходного дня (Суббота и Воскресенье) */
-    .dayoff-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px 20px;
-      box-shadow: var(--shadow-card);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      animation: smoothFade 0.2s ease both;
-    }
-
-    .dayoff-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent-time);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .dayoff-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .dayoff-sub {
-      margin: 5px 0 0;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-sub);
-    }
-
-    /* Уведомление «Скопировано!» */
-    .toast-banner {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      z-index: 80;
-      transform: translate(-50%, 8px);
-      padding: 10px 16px;
-      border-radius: 999px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--accent-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .toast-banner.is-visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0);
-    }
-
-    .toast-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: var(--accent-main);
-      color: var(--on-accent-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Модальные окна без дёрганых анимаций и без кнопок раскрытия */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(9, 11, 16, 0.65);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.18s ease, visibility 0.18s ease;
-    }
-
-    @media (min-width: 480px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
-
-    .modal-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 390px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      opacity: 0;
-      transform: translateY(8px) scale(0.99);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .modal-backdrop.is-open .modal-box {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 13px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .modal-subtitle {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background-color: var(--bg-pill);
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .close-btn:active {
-      transform: scale(0.94);
-    }
-
-    .setting-section {
-      margin-top: 16px;
-    }
-
-    .setting-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-    }
-
-    .setting-caption {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .setting-current {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .theme-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      padding: 4px;
-      border-radius: 14px;
-      background-color: var(--bg-pill);
-    }
-
-    .theme-tab {
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      text-align: center;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-
-    .theme-tab.is-active {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-    }
-
-    .colors-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      justify-items: center;
-    }
-
-    .swatch-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease, box-shadow 0.16s ease;
-    }
-
-    .swatch-btn:active {
-      transform: scale(0.94);
-    }
-
-    .swatch-btn svg {
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    .swatch-btn.is-active svg {
-      opacity: 1;
-    }
-
-    .swatch-btn.is-active {
-      box-shadow: 0 0 0 2.5px var(--bg-card), 0 0 0 4.5px var(--accent-time);
-    }
-
-    /* Компактное поле ввода заметок без кнопки раскрытия/полного экрана */
-    .note-textarea {
-      margin-top: 14px;
-      width: 100%;
-      height: 104px;
-      resize: none;
-      border-radius: 14px;
-      padding: 11px 12px;
-      background-color: var(--bg-pill);
-      border: 1px solid var(--border-color);
-      font-size: 13.5px;
-      line-height: 1.45;
-      outline: none;
-      transition: border-color 0.16s ease;
-    }
-
-    .note-textarea:focus {
-      border-color: var(--accent-main);
-    }
-
-    .modal-actions {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .delete-note-btn {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background-color: var(--bg-pill);
-      color: var(--text-sub);
-      font-size: 13px;
-      font-weight: 600;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .delete-note-btn:active {
-      transform: scale(0.96);
-    }
-
-    .done-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 14px;
-      background-color: var(--accent-main);
-      color: var(--on-accent-text);
-      border: 1px solid var(--border-color);
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: transform 0.15s ease, background-color 0.18s ease;
-    }
-
-    .done-btn:active {
-      transform: scale(0.98);
-    }
-
-    .full-width-btn {
-      margin-top: 20px;
-      width: 100%;
-    }
-  </style>
-</head>
-<body>
-  <div class="widget-wrap">
-    <!-- Шапка виджета -->
-    <header class="header-card">
-      <div class="header-pattern">
-        <div class="header-top">
-          <div class="brand">
-            <div class="book-badge" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-            </div>
-            <div class="brand-text">
-              <h1 class="brand-title">Расписание • 6Б</h1>
-              <p id="day-subtitle" class="brand-day">Понедельник</p>
-            </div>
-          </div>
-
-          <div class="header-controls">
-            <div class="now-pill">
-              <div class="now-caption">СЕЙЧАС</div>
-              <div id="live-clock" class="now-clock">--:--:--</div>
-            </div>
-
-            <button id="copy-schedule-btn" type="button" class="icon-action-btn" title="Скопировать расписание" aria-label="Скопировать расписание">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-            </button>
-
-            <button id="open-settings" type="button" class="icon-action-btn" title="Настройки" aria-label="Настройки">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Капсула статуса фиксированной высоты 44px -->
-        <div class="status-pill">
-          <div class="status-info">
-            <span id="status-dot" class="status-dot"></span>
-            <span id="status-label" class="status-label">Расписание 6Б</span>
-          </div>
-          <div class="status-right">
-            <button id="today-btn" type="button" class="today-btn is-hidden">Сегодня</button>
-            <span id="countdown-badge" class="countdown-badge is-hidden">--:--</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Навигация по всем 7 дням недели -->
-    <nav class="days-nav" aria-label="Дни недели">
-      <div id="day-slider" class="day-slider"></div>
-      <div id="days-grid" class="days-grid"></div>
-    </nav>
-
-    <!-- Список уроков, перемен или выходной день -->
-    <main id="schedule-list" class="schedule-list"></main>
-  </div>
-
-  <!-- Уведомление «Скопировано!» -->
-  <div id="copy-toast" class="toast-banner" role="status" aria-live="polite">
-    <span class="toast-check" aria-hidden="true">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-    </span>
-    <span>Скопировано!</span>
-  </div>
-
-  <!-- Модальное окно настроек -->
-  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modal-heading" class="modal-title">Настройки</h2>
-        <button id="close-settings" type="button" class="close-btn" aria-label="Закрыть">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="setting-section">
-        <div class="setting-head">
-          <span class="setting-caption">Тема оформления</span>
-        </div>
-        <div class="theme-tabs">
-          <button type="button" class="theme-tab" data-theme="system">Системная</button>
-          <button type="button" class="theme-tab" data-theme="dark">Тёмная</button>
-          <button type="button" class="theme-tab" data-theme="light">Светлая</button>
-        </div>
-      </div>
-
-      <div class="setting-section">
-        <div class="setting-head">
-          <span class="setting-caption">Цвет акцента</span>
-          <span id="accent-name" class="setting-current">Фиолетовый</span>
-        </div>
-        <div id="colors-grid" class="colors-grid"></div>
-      </div>
-
-      <button id="done-settings" type="button" class="done-btn full-width-btn">Готово</button>
-    </div>
-  </div>
-
-  <!-- Компактное модальное окно заметок и ДЗ к уроку (без кнопки раскрытия) -->
-  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h2 id="note-modal-title" class="modal-title">Заметка к уроку</h2>
-          <p id="note-modal-meta" class="modal-subtitle"></p>
-        </div>
-        <button id="close-note" type="button" class="close-btn" aria-label="Закрыть">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-
-      <textarea id="note-input" class="note-textarea" placeholder="Запишите домашнее задание или заметку к уроку..."></textarea>
-
-      <div class="modal-actions">
-        <button id="delete-note-btn" type="button" class="delete-note-btn">Очистить</button>
-        <button id="save-note-btn" type="button" class="done-btn">Сохранить</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var STORAGE_THEME = 'sched_6b_theme_v9';
-      var STORAGE_ACCENT = 'sched_6b_accent_v9';
-      var STORAGE_NOTES = 'sched_6b_notes_v9';
-
-      function getSaved(key, fallback) {
-        try {
-          var v = window.localStorage.getItem(key);
-          return v !== null ? v : fallback;
-        } catch (e) {
-          return fallback;
-        }
-      }
-
-      function setSaved(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {}
-      }
-
-      function loadNotes() {
-        try {
-          var raw = getSaved(STORAGE_NOTES, '{}');
-          var parsed = JSON.parse(raw);
-          return parsed && typeof parsed === 'object' ? parsed : {};
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function saveNotesMap(map) {
-        setSaved(STORAGE_NOTES, JSON.stringify(map));
-      }
-
-      // 12 фиксированных акцентных цветов в сетке 6x2
-      var COLORS = [
-        {
-          id: 'red',
-          name: 'Красный',
-          main: '#ef4444',
-          from: '#dc2626',
-          via: '#ef4444',
-          to: '#f87171',
-          darkText: false,
-          timeLight: '#dc2626',
-          timeDark: '#fca5a5',
-          badgeLight: '#b91c1c',
-          badgeDark: '#fecaca',
-          softLight: 'rgba(239, 68, 68, 0.10)',
-          softDark: 'rgba(239, 68, 68, 0.16)',
-          borderLight: 'rgba(239, 68, 68, 0.35)',
-          borderDark: 'rgba(239, 68, 68, 0.42)'
-        },
-        {
-          id: 'orange',
-          name: 'Оранжевый',
-          main: '#f97316',
-          from: '#ea580c',
-          via: '#f97316',
-          to: '#fb923c',
-          darkText: false,
-          timeLight: '#ea580c',
-          timeDark: '#fdba74',
-          badgeLight: '#c2410c',
-          badgeDark: '#fed7aa',
-          softLight: 'rgba(249, 115, 22, 0.10)',
-          softDark: 'rgba(249, 115, 22, 0.16)',
-          borderLight: 'rgba(249, 115, 22, 0.35)',
-          borderDark: 'rgba(249, 115, 22, 0.42)'
-        },
-        {
-          id: 'yellow',
-          name: 'Жёлтый',
-          main: '#eab308',
-          from: '#eab308',
-          via: '#facc15',
-          to: '#fde047',
-          darkText: true,
-          timeLight: '#a16207',
-          timeDark: '#fde047',
-          badgeLight: '#854d0e',
-          badgeDark: '#fef08a',
-          softLight: 'rgba(234, 179, 8, 0.13)',
-          softDark: 'rgba(234, 179, 8, 0.16)',
-          borderLight: 'rgba(202, 138, 4, 0.38)',
-          borderDark: 'rgba(250, 204, 21, 0.42)'
-        },
-        {
-          id: 'green',
-          name: 'Зелёный',
-          main: '#22c55e',
-          from: '#16a34a',
-          via: '#22c55e',
-          to: '#4ade80',
-          darkText: false,
-          timeLight: '#15803d',
-          timeDark: '#86efac',
-          badgeLight: '#166534',
-          badgeDark: '#bbf7d0',
-          softLight: 'rgba(34, 197, 94, 0.10)',
-          softDark: 'rgba(34, 197, 94, 0.16)',
-          borderLight: 'rgba(34, 197, 94, 0.35)',
-          borderDark: 'rgba(34, 197, 94, 0.42)'
-        },
-        {
-          id: 'cyan',
-          name: 'Голубой',
-          main: '#06b6d4',
-          from: '#0891b2',
-          via: '#06b6d4',
-          to: '#22d3ee',
-          darkText: false,
-          timeLight: '#0e7490',
-          timeDark: '#67e8f9',
-          badgeLight: '#0e7490',
-          badgeDark: '#a5f3fc',
-          softLight: 'rgba(6, 182, 212, 0.10)',
-          softDark: 'rgba(6, 182, 212, 0.16)',
-          borderLight: 'rgba(6, 182, 212, 0.35)',
-          borderDark: 'rgba(6, 182, 212, 0.42)'
-        },
-        {
-          id: 'blue',
-          name: 'Синий',
-          main: '#3b82f6',
-          from: '#2563eb',
-          via: '#3b82f6',
-          to: '#60a5fa',
-          darkText: false,
-          timeLight: '#2563eb',
-          timeDark: '#93c5fd',
-          badgeLight: '#1d4ed8',
-          badgeDark: '#bfdbfe',
-          softLight: 'rgba(59, 130, 246, 0.10)',
-          softDark: 'rgba(59, 130, 246, 0.16)',
-          borderLight: 'rgba(59, 130, 246, 0.35)',
-          borderDark: 'rgba(59, 130, 246, 0.42)'
-        },
-        {
-          id: 'violet',
-          name: 'Фиолетовый',
-          main: '#7c5cff',
-          from: '#6846ff',
-          via: '#7c5cff',
-          to: '#9678ff',
-          darkText: false,
-          timeLight: '#6846ff',
-          timeDark: '#a58eff',
-          badgeLight: '#5b3df5',
-          badgeDark: '#c4b5fd',
-          softLight: 'rgba(124, 92, 255, 0.10)',
-          softDark: 'rgba(124, 92, 255, 0.16)',
-          borderLight: 'rgba(124, 92, 255, 0.35)',
-          borderDark: 'rgba(124, 92, 255, 0.42)'
-        },
-        {
-          id: 'pink',
-          name: 'Розовый',
-          main: '#ec4899',
-          from: '#db2777',
-          via: '#ec4899',
-          to: '#f472b6',
-          darkText: false,
-          timeLight: '#db2777',
-          timeDark: '#f9a8d4',
-          badgeLight: '#be185d',
-          badgeDark: '#fbcfe8',
-          softLight: 'rgba(236, 72, 153, 0.10)',
-          softDark: 'rgba(236, 72, 153, 0.16)',
-          borderLight: 'rgba(236, 72, 153, 0.35)',
-          borderDark: 'rgba(236, 72, 153, 0.42)'
-        },
-        {
-          id: 'brown',
-          name: 'Коричневый',
-          main: '#a16207',
-          from: '#854d0e',
-          via: '#a16207',
-          to: '#ca8a04',
-          darkText: false,
-          timeLight: '#854d0e',
-          timeDark: '#eab308',
-          badgeLight: '#713f12',
-          badgeDark: '#fde047',
-          softLight: 'rgba(161, 98, 7, 0.11)',
-          softDark: 'rgba(161, 98, 7, 0.20)',
-          borderLight: 'rgba(161, 98, 7, 0.36)',
-          borderDark: 'rgba(202, 138, 4, 0.45)'
-        },
-        {
-          id: 'black',
-          name: 'Чёрный',
-          main: '#18181b',
-          from: '#09090b',
-          via: '#18181b',
-          to: '#27272a',
-          darkText: false,
-          timeLight: '#18181b',
-          timeDark: '#e4e4e7',
-          badgeLight: '#09090b',
-          badgeDark: '#f4f4f5',
-          softLight: 'rgba(24, 24, 27, 0.08)',
-          softDark: 'rgba(255, 255, 255, 0.08)',
-          borderLight: 'rgba(24, 24, 27, 0.30)',
-          borderDark: 'rgba(255, 255, 255, 0.24)'
-        },
-        {
-          id: 'gray',
-          name: 'Серый',
-          main: '#64748b',
-          from: '#475569',
-          via: '#64748b',
-          to: '#94a3b8',
-          darkText: false,
-          timeLight: '#475569',
-          timeDark: '#cbd5e1',
-          badgeLight: '#334155',
-          badgeDark: '#e2e8f0',
-          softLight: 'rgba(100, 116, 139, 0.11)',
-          softDark: 'rgba(148, 163, 184, 0.15)',
-          borderLight: 'rgba(100, 116, 139, 0.35)',
-          borderDark: 'rgba(148, 163, 184, 0.35)'
-        },
-        {
-          id: 'white',
-          name: 'Белый',
-          main: '#f8fafc',
-          from: '#ffffff',
-          via: '#f8fafc',
-          to: '#e2e8f0',
-          darkText: true,
-          timeLight: '#334155',
-          timeDark: '#f8fafc',
-          badgeLight: '#1e293b',
-          badgeDark: '#f8fafc',
-          softLight: 'rgba(15, 23, 42, 0.06)',
-          softDark: 'rgba(248, 250, 252, 0.10)',
-          borderLight: 'rgba(15, 23, 42, 0.22)',
-          borderDark: 'rgba(248, 250, 252, 0.28)'
-        }
-      ];
-
-      var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-
-      // Официальное расписание 6Б (в понедельник с 0-го урока 13:05–13:40)
-      var SCHEDULE = {
-        mon: {
-          short: 'Пн',
-          full: 'Понедельник',
-          jsDay: 1,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:40', title: 'История', room: 'каб. 20', extra: false },
-            { num: '1 урок', start: '14:00', end: '14:20', title: 'Разговоры о важном', room: 'каб. 42', extra: true },
-            { num: '2 урок', start: '14:25', end: '15:00', title: 'Английский язык', room: 'каб. 4/27', extra: false },
-            { num: '3 урок', start: '15:15', end: '15:50', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '4 урок', start: '16:05', end: '16:40', title: 'Физкультура', room: 'с/з', extra: false },
-            { num: '5 урок', start: '16:55', end: '17:30', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '6 урок', start: '17:40', end: '18:15', title: 'Литература', room: 'каб. 21', extra: false }
-          ]
-        },
-        tue: {
-          short: 'Вт',
-          full: 'Вторник',
-          jsDay: 2,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:45', title: 'Английский язык', room: 'каб. 4/27', extra: false },
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Информатика', room: 'каб. 25/45', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'Биология', room: 'каб. 42', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'Литература', room: 'каб. 21', extra: false }
-          ]
-        },
-        wed: {
-          short: 'Ср',
-          full: 'Среда',
-          jsDay: 3,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:45', title: 'История', room: 'каб. 20', extra: false },
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Физкультура', room: 'с/з', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'Труд (технология)', room: 'каб. 2/38', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'Труд (технология)', room: 'каб. 2/38', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'Музыка', room: 'каб. 3', extra: false }
-          ]
-        },
-        thu: {
-          short: 'Чт',
-          full: 'Четверг',
-          jsDay: 4,
-          lessons: [
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Физкультура', room: 'с/з', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'ИЗО', room: 'каб. 1', extra: false },
-            { num: '6 урок', start: '18:15', end: '18:55', title: 'Английский язык', room: 'каб. 4/27', extra: false }
-          ]
-        },
-        fri: {
-          short: 'Пт',
-          full: 'Пятница',
-          jsDay: 5,
-          lessons: [
-            { num: '0 урок', start: '13:05', end: '13:45', title: 'Россия — мои горизонты', room: 'каб. 42', extra: true },
-            { num: '1 урок', start: '14:00', end: '14:40', title: 'Математика', room: 'каб. 23', extra: false },
-            { num: '2 урок', start: '14:55', end: '15:35', title: 'Литература', room: 'каб. 21', extra: false },
-            { num: '3 урок', start: '15:50', end: '16:30', title: 'История', room: 'каб. 20', extra: false },
-            { num: '4 урок', start: '16:40', end: '17:20', title: 'География', room: 'каб. 37', extra: false },
-            { num: '5 урок', start: '17:30', end: '18:10', title: 'Русский язык', room: 'каб. 21', extra: false },
-            { num: '6 урок', start: '18:15', end: '18:55', title: 'Русский язык', room: 'каб. 21', extra: false }
-          ]
-        },
-        sat: {
-          short: 'Сб',
-          full: 'Суббота',
-          jsDay: 6,
-          lessons: []
-        },
-        sun: {
-          short: 'Вс',
-          full: 'Воскресенье',
-          jsDay: 0,
-          lessons: []
-        }
-      };
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function getNoteKey(dayKey, index) {
-        return dayKey + '_' + index;
-      }
-
-      function findColor(id) {
-        for (var i = 0; i < COLORS.length; i++) {
-          if (COLORS[i].id === id) return COLORS[i];
-        }
-        return COLORS[6];
-      }
-
-      function getTodayKey() {
-        var day = new Date().getDay();
-        for (var i = 0; i < DAY_KEYS.length; i++) {
-          if (SCHEDULE[DAY_KEYS[i]].jsDay === day) return DAY_KEYS[i];
-        }
-        return 'mon';
-      }
-
-      function isSchoolDay() {
-        var day = new Date().getDay();
-        return day >= 1 && day <= 5;
-      }
-
-      function pad2(n) {
-        return n < 10 ? '0' + n : String(n);
-      }
-
-      function toMin(hhmm) {
-        var p = hhmm.split(':');
-        return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
-      }
-
-      function formatCountdown(sec) {
-        if (sec < 0) sec = 0;
-        var h = Math.floor(sec / 3600);
-        var m = Math.floor((sec % 3600) / 60);
-        var s = sec % 60;
-        if (h > 0) return h + ':' + pad2(m) + ':' + pad2(s);
-        return pad2(m) + ':' + pad2(s);
-      }
-
-      var state = {
-        theme: getSaved(STORAGE_THEME, 'system'),
-        accent: getSaved(STORAGE_ACCENT, 'violet'),
-        notes: loadNotes(),
-        selectedDay: getTodayKey(),
-        trackedDay: getTodayKey(),
-        editingNote: null,
-        renderSig: ''
-      };
-
-      if (state.theme !== 'system' && state.theme !== 'dark' && state.theme !== 'light') {
-        state.theme = 'system';
-      }
-
-      var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var toastTimer = null;
-
-      function showToast() {
-        var toast = document.getElementById('copy-toast');
-        if (!toast) return;
-        toast.classList.add('is-visible');
-        if (toastTimer) {
-          window.clearTimeout(toastTimer);
-        }
-        toastTimer = window.setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 1800);
-      }
-
-      function buildScheduleText(dayKey) {
-        var dayObj = SCHEDULE[dayKey];
-        var lines = ['Расписание • 6Б — ' + dayObj.full];
-
-        if (!dayObj.lessons || dayObj.lessons.length === 0) {
-          lines.push('Уроков нет — Выходной день');
-          return lines.join('\n');
-        }
-
-        for (var i = 0; i < dayObj.lessons.length; i++) {
-          var l = dayObj.lessons[i];
-          var row = (i + 1) + '. ' + l.start + '–' + l.end + ' | ' + l.title + ' (' + l.num + ', ' + l.room + ')';
-          var noteText = (state.notes[getNoteKey(dayKey, i)] || '').trim();
-          if (noteText) {
-            row += '\n   Заметка: ' + noteText;
-          }
-          lines.push(row);
-        }
-
-        return lines.join('\n');
-      }
-
-      function fallbackCopyText(text) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        } catch (e) {}
-        showToast();
-      }
-
-      function copyCurrentSchedule() {
-        var text = buildScheduleText(state.selectedDay);
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast();
-          }).catch(function () {
-            fallbackCopyText(text);
-          });
-        } else {
-          fallbackCopyText(text);
-        }
-      }
-
-      function isDarkActive() {
-        if (state.theme === 'dark') return true;
-        if (state.theme === 'light') return false;
-        return mediaQuery ? mediaQuery.matches : true;
-      }
-
-      function applyAppearance() {
-        var dark = isDarkActive();
-        var htmlEl = document.documentElement;
-        if (dark) {
-          htmlEl.classList.add('dark');
-        } else {
-          htmlEl.classList.remove('dark');
-        }
-
-        var c = findColor(state.accent);
-        htmlEl.style.setProperty('--accent-main', c.main);
-        htmlEl.style.setProperty('--accent-from', c.from);
-        htmlEl.style.setProperty('--accent-via', c.via);
-        htmlEl.style.setProperty('--accent-to', c.to);
-        htmlEl.style.setProperty('--accent-time', dark ? c.timeDark : c.timeLight);
-        htmlEl.style.setProperty('--accent-soft', dark ? c.softDark : c.softLight);
-        htmlEl.style.setProperty('--accent-border', dark ? c.borderDark : c.borderLight);
-        htmlEl.style.setProperty('--accent-badge-bg', dark ? c.softDark : c.softLight);
-        htmlEl.style.setProperty('--accent-badge-text', dark ? c.badgeDark : c.badgeLight);
-
-        if (c.darkText) {
-          htmlEl.style.setProperty('--on-accent-text', '#111827');
-          htmlEl.style.setProperty('--on-accent-sub', 'rgba(17, 24, 39, 0.80)');
-          htmlEl.style.setProperty('--on-accent-muted', 'rgba(17, 24, 39, 0.68)');
-          htmlEl.style.setProperty('--on-accent-glass', 'rgba(17, 24, 39, 0.08)');
-          htmlEl.style.setProperty('--on-accent-glass-border', 'rgba(17, 24, 39, 0.14)');
-          htmlEl.style.setProperty('--on-accent-pill', 'rgba(17, 24, 39, 0.11)');
-          htmlEl.style.setProperty('--on-accent-dots', 'rgba(17, 24, 39, 0.12)');
-        } else {
-          htmlEl.style.setProperty('--on-accent-text', '#ffffff');
-          htmlEl.style.setProperty('--on-accent-sub', 'rgba(255, 255, 255, 0.88)');
-          htmlEl.style.setProperty('--on-accent-muted', 'rgba(255, 255, 255, 0.78)');
-          htmlEl.style.setProperty('--on-accent-glass', 'rgba(255, 255, 255, 0.18)');
-          htmlEl.style.setProperty('--on-accent-glass-border', 'rgba(255, 255, 255, 0.24)');
-          htmlEl.style.setProperty('--on-accent-pill', 'rgba(15, 17, 23, 0.24)');
-          htmlEl.style.setProperty('--on-accent-dots', 'rgba(255, 255, 255, 0.16)');
-        }
-
-        var themeBtns = document.querySelectorAll('.theme-tab');
-        for (var i = 0; i < themeBtns.length; i++) {
-          themeBtns[i].classList.toggle('is-active', themeBtns[i].getAttribute('data-theme') === state.theme);
-        }
-
-        var nameEl = document.getElementById('accent-name');
-        if (nameEl) nameEl.textContent = c.name;
-
-        var swatches = document.querySelectorAll('.swatch-btn');
-        for (var j = 0; j < swatches.length; j++) {
-          swatches[j].classList.toggle('is-active', swatches[j].getAttribute('data-id') === c.id);
-        }
-      }
-
-      function buildColorSwatches() {
-        var grid = document.getElementById('colors-grid');
-        if (!grid) return;
-        var out = '';
-        for (var i = 0; i < COLORS.length; i++) {
-          var item = COLORS[i];
-          var tickColor = item.darkText ? '#111827' : '#ffffff';
-          out += '<button type="button" class="swatch-btn" data-id="' + item.id + '" ' +
-            'style="background: linear-gradient(135deg, ' + item.from + ', ' + item.to + '); color: ' + tickColor + ';" ' +
-            'title="' + item.name + '" aria-label="' + item.name + '">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
-            '<polyline points="20 6 9 17 4 12"/></svg>' +
-            '</button>';
-        }
-        grid.innerHTML = out;
-
-        var btns = grid.querySelectorAll('.swatch-btn');
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].addEventListener('click', function () {
-            state.accent = this.getAttribute('data-id');
-            setSaved(STORAGE_ACCENT, state.accent);
-            applyAppearance();
-          });
-        }
-      }
-
-      function buildDayButtons() {
-        var grid = document.getElementById('days-grid');
-        if (!grid) return;
-        var out = '';
-        for (var i = 0; i < DAY_KEYS.length; i++) {
-          var key = DAY_KEYS[i];
-          out += '<button type="button" class="day-btn" data-day="' + key + '">' +
-            '<span>' + SCHEDULE[key].short + '</span>' +
-            '<span class="today-indicator is-hidden"></span>' +
-            '</button>';
-        }
-        grid.innerHTML = out;
-
-        var btns = grid.querySelectorAll('.day-btn');
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].addEventListener('click', function () {
-            var chosen = this.getAttribute('data-day');
-            if (SCHEDULE[chosen] && state.selectedDay !== chosen) {
-              state.selectedDay = chosen;
-              state.renderSig = '';
-              tick();
-            }
-          });
-        }
-      }
-
-      function updateDayTabs() {
-        var idx = DAY_KEYS.indexOf(state.selectedDay);
-        if (idx < 0) idx = 0;
-
-        var slider = document.getElementById('day-slider');
-        if (slider) {
-          slider.style.transform = 'translateX(' + (idx * 100) + '%)';
-        }
-
-        var sub = document.getElementById('day-subtitle');
-        if (sub) {
-          sub.textContent = SCHEDULE[state.selectedDay].full;
-        }
-
-        var todayKey = getTodayKey();
-        var btns = document.querySelectorAll('.day-btn');
-        for (var i = 0; i < btns.length; i++) {
-          var b = btns[i];
-          var key = b.getAttribute('data-day');
-          b.classList.toggle('is-active', key === state.selectedDay);
-          var dot = b.querySelector('.today-indicator');
-          if (dot) {
-            dot.classList.toggle('is-hidden', key !== todayKey);
-          }
-        }
-      }
-
-      function getTimelineState(lessons, nowSec) {
-        var activeLesson = -1;
-        var nextLesson = -1;
-        var activeBreak = -1;
-
-        for (var i = 0; i < lessons.length; i++) {
-          var s = toMin(lessons[i].start) * 60;
-          var e = toMin(lessons[i].end) * 60;
-
-          if (nowSec >= s && nowSec < e) {
-            activeLesson = i;
-          }
-
-          if (i < lessons.length - 1) {
-            var nextS = toMin(lessons[i + 1].start) * 60;
-            if (nowSec >= e && nowSec < nextS) {
-              activeBreak = i;
-            }
-          }
-        }
-
-        if (activeLesson === -1) {
-          for (var j = 0; j < lessons.length; j++) {
-            if (nowSec < toMin(lessons[j].start) * 60) {
-              nextLesson = j;
-              break;
-            }
-          }
-        }
-
-        return {
-          activeLesson: activeLesson,
-          nextLesson: nextLesson,
-          activeBreak: activeBreak
-        };
-      }
-
-      function openNoteModal(dayKey, index) {
-        var dayObj = SCHEDULE[dayKey];
-        if (!dayObj || !dayObj.lessons[index]) return;
-        var lesson = dayObj.lessons[index];
-        var key = getNoteKey(dayKey, index);
-
-        state.editingNote = {
-          dayKey: dayKey,
-          index: index,
-          key: key
-        };
-
-        var titleEl = document.getElementById('note-modal-title');
-        var metaEl = document.getElementById('note-modal-meta');
-        var inputEl = document.getElementById('note-input');
-        var modalEl = document.getElementById('note-modal');
-
-        if (titleEl) titleEl.textContent = lesson.title;
-        if (metaEl) metaEl.textContent = dayObj.full + ' • ' + lesson.num + ' (' + lesson.start + '–' + lesson.end + ')';
-        if (inputEl) inputEl.value = state.notes[key] || '';
-        if (modalEl) modalEl.classList.add('is-open');
-      }
-
-      function closeNoteModal() {
-        var modalEl = document.getElementById('note-modal');
-        if (modalEl) modalEl.classList.remove('is-open');
-        state.editingNote = null;
-      }
-
-      function saveCurrentNote() {
-        if (!state.editingNote) return;
-        var inputEl = document.getElementById('note-input');
-        var val = inputEl ? inputEl.value.trim() : '';
-
-        if (val) {
-          state.notes[state.editingNote.key] = val;
-        } else {
-          delete state.notes[state.editingNote.key];
-        }
-
-        saveNotesMap(state.notes);
-        state.renderSig = '';
-        closeNoteModal();
-        tick();
-      }
-
-      function deleteCurrentNote() {
-        if (!state.editingNote) return;
-        delete state.notes[state.editingNote.key];
-        saveNotesMap(state.notes);
-        state.renderSig = '';
-        closeNoteModal();
-        tick();
-      }
-
-      function renderLessons(dayKey, isTodayView, nowSec, info) {
-        var container = document.getElementById('schedule-list');
-        if (!container) return;
-
-        var lessons = SCHEDULE[dayKey].lessons;
-        var notesHash = '';
-        for (var n = 0; n < lessons.length; n++) {
-          notesHash += (state.notes[getNoteKey(dayKey, n)] || '') + '§';
-        }
-
-        var sig = [
-          dayKey,
-          isTodayView ? '1' : '0',
-          info.activeLesson,
-          info.nextLesson,
-          info.activeBreak,
-          isTodayView && lessons.length > 0 ? Math.floor(nowSec / 60) : '0',
-          notesHash
-        ].join('|');
-
-        if (lessons.length === 0) {
-          if (state.renderSig === sig) return;
-          state.renderSig = sig;
-          container.innerHTML = '<div class="dayoff-card">' +
-            '<div class="dayoff-icon" aria-hidden="true">' +
-              '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-                '<circle cx="12" cy="12" r="4"/>' +
-                '<path d="M12 2v2"/>' +
-                '<path d="M12 20v2"/>' +
-                '<path d="m4.93 4.93 1.41 1.41"/>' +
-                '<path d="m17.66 17.66 1.41 1.41"/>' +
-                '<path d="M2 12h2"/>' +
-                '<path d="M20 12h2"/>' +
-                '<path d="m6.34 17.66-1.41 1.41"/>' +
-                '<path d="m19.07 4.93-1.41 1.41"/>' +
-              '</svg>' +
-            '</div>' +
-            '<h3 class="dayoff-title">Уроков нет</h3>' +
-            '<p class="dayoff-sub">Выходной день • можно отдыхать</p>' +
-          '</div>';
-          return;
-        }
-
-        if (state.renderSig === sig) {
-          if (isTodayView && info.activeLesson !== -1) {
-            var cur = lessons[info.activeLesson];
-            var s0 = toMin(cur.start) * 60;
-            var e0 = toMin(cur.end) * 60;
-            var pct = Math.min(100, Math.max(0, ((nowSec - s0) / (e0 - s0)) * 100));
-            var bar = container.querySelector('.lesson-card.is-current .lesson-progress-bar');
-            if (bar) bar.style.width = pct.toFixed(1) + '%';
-          }
-
-          if (isTodayView && info.activeBreak !== -1) {
-            var b1 = lessons[info.activeBreak];
-            var b2 = lessons[info.activeBreak + 1];
-            var bs = toMin(b1.end) * 60;
-            var be = toMin(b2.start) * 60;
-            var bpct = Math.min(100, Math.max(0, ((nowSec - bs) / (be - bs)) * 100));
-            var bt = container.querySelector('.break-card.is-current .break-timer');
-            var bp = container.querySelector('.break-card.is-current .break-progress');
-            if (bt) bt.textContent = formatCountdown(be - nowSec);
-            if (bp) bp.style.width = bpct.toFixed(1) + '%';
-          }
-          return;
-        }
-
-        state.renderSig = sig;
-        var html = '';
-
-        var penIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M12 20h9"/>' +
-          '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' +
-          '</svg>';
-
-        for (var i = 0; i < lessons.length; i++) {
-          var item = lessons[i];
-          var startS = toMin(item.start) * 60;
-          var endS = toMin(item.end) * 60;
-
-          var isCur = isTodayView && info.activeLesson === i;
-          var isNxt = isTodayView && info.activeLesson === -1 && info.nextLesson === i;
-          var isPast = isTodayView && nowSec >= endS;
-
-          var classes = ['lesson-card'];
-          if (isCur) classes.push('is-current');
-          if (isNxt) classes.push('is-next');
-          if (item.extra) classes.push('is-extra');
-          if (isPast) classes.push('is-past');
-
-          var badgeHtml = '';
-          if (isCur) {
-            badgeHtml = '<span class="lesson-badge is-now">Идёт сейчас</span>';
-          } else if (isNxt) {
-            badgeHtml = '<span class="lesson-badge">Следующий</span>';
-          } else if (item.extra) {
-            badgeHtml = '<span class="lesson-badge is-extra">Внеурочно</span>';
-          }
-
-          var noteText = (state.notes[getNoteKey(dayKey, i)] || '').trim();
-          var noteHtml = '';
-          if (noteText) {
-            noteHtml = '<div class="lesson-note-box">' +
-              '<div class="lesson-note-head">' + penIconSvg + '<span>Заметка • нажмите для изменения</span></div>' +
-              '<div class="lesson-note-text">' + escapeHtml(noteText) + '</div>' +
-            '</div>';
-          } else {
-            noteHtml = '<div class="lesson-note-hint">' + penIconSvg + '<span>Нажмите, чтобы добавить заметку</span></div>';
-          }
-
-          var progressHtml = '';
-          if (isCur) {
-            var p = Math.min(100, Math.max(0, ((nowSec - startS) / (endS - startS)) * 100));
-            progressHtml = '<div class="lesson-progress"><div class="lesson-progress-bar" style="width:' + p.toFixed(1) + '%;"></div></div>';
-          }
-
-          html += '<article class="' + classes.join(' ') + '" data-lesson-index="' + i + '">' +
-            '<div class="lesson-row">' +
-              '<div class="lesson-time-col">' +
-                '<div class="time-start">' + item.start + '</div>' +
-                '<div class="time-end">' + item.end + '</div>' +
-              '</div>' +
-              '<div class="lesson-divider"></div>' +
-              '<div class="lesson-content">' +
-                '<div class="lesson-top">' +
-                  '<h3 class="lesson-title">' + escapeHtml(item.title) + '</h3>' +
-                  badgeHtml +
-                '</div>' +
-                '<div class="lesson-meta">' +
-                  '<span class="lesson-num">' + escapeHtml(item.num) + '</span>' +
-                  '<span>' + escapeHtml(item.room) + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            noteHtml +
-            progressHtml +
-          '</article>';
-
-          if (i < lessons.length - 1) {
-            var nextItem = lessons[i + 1];
-            var brStart = toMin(item.end);
-            var brEnd = toMin(nextItem.start);
-            var brDuration = Math.max(0, brEnd - brStart);
-
-            if (brDuration > 0) {
-              var brNow = isTodayView && info.activeBreak === i;
-              var brStartSec = brStart * 60;
-              var brEndSec = brEnd * 60;
-              var brPercent = brNow
-                ? Math.min(100, Math.max(0, ((nowSec - brStartSec) / (brEndSec - brStartSec)) * 100))
-                : 0;
-
-              html += '<div class="break-wrap">' +
+              html += '<div class="break-wrap" style="animation-delay:' + brDelay + 'ms;">' +
                 '<div class="break-card' + (brNow ? ' is-current' : '') + '">' +
                   '<div class="break-left">' +
                     '<span class="break-dot"></span>' +
@@ -6494,3 +2152,4 @@
   </script>
 </body>
 </html>
+```
